@@ -1,6 +1,6 @@
 > [!IMPORTANT]
 > We are happy to announce that the next **Energy ADE 3.0 Workshop** will be held in **Stuttgart** on **11-12 March 2027**.<br/>
-> Please find all details [here](https://tudelft3d.github.io/Energy_ADE/_webpages/workshop_2027_03/index.html). 
+> Please find all details **[here](https://tudelft3d.github.io/Energy_ADE/_webpages/workshop_2027_03/index.html)**. 
 > 
 > All information and materials regarding the previous one, help in Delft in June 2026, are available [here](https://tudelft3d.github.io/Energy_ADE/_webpages/workshop_2026_06/index.html).
 
