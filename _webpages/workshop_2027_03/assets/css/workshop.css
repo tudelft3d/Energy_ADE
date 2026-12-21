@@ -468,3 +468,78 @@ body { font-family: Arial, Helvetica, sans-serif; }
   .workshop-hero .hero-copy { padding:0 15px; }
   .workshop-hero .host-logos { padding:0 15px; }
 }
+
+
+/* Workshop agenda: structure inspired by the supplied programme reference,
+   using the HFT red palette of this website. */
+.agenda-session {
+  border-left: 4px solid #b41924;
+  padding: 0 0 0 22px;
+  margin: 22px 0 34px;
+}
+.agenda-session-heading {
+  color: #86151e;
+  font-size: 19px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .35px;
+  margin: 0 0 18px;
+}
+.agenda-session-heading span { margin-right: 10px; }
+.agenda-row, .agenda-break {
+  display: grid;
+  grid-template-columns: 220px 34px minmax(0, 1fr);
+  align-items: start;
+  column-gap: 12px;
+  padding: 16px 12px;
+}
+.agenda-row { border-bottom: 1px solid #eadede; }
+.agenda-row .time-slot, .agenda-break .time-slot {
+  color: #a51c27;
+  font-size: 17px;
+  font-weight: 700;
+  white-space: nowrap;
+  min-width: 0;
+  padding-top: 2px;
+}
+.agenda-content { min-width: 0; grid-column: 3; }
+.agenda-content h4 { color: #292929; font-size: 19px; line-height: 1.35; font-weight: 400; margin: 0 0 5px; overflow-wrap: anywhere; }
+.agenda-content p { color: #858585; font-size: 16px; margin: 0; }
+.agenda-break {
+  grid-template-columns: 220px 34px minmax(0, 1fr);
+  align-items: center;
+  background: #fbf4f4;
+  border-radius: 5px;
+  color: #777;
+  font-size: 17px;
+  margin: 4px 0;
+}
+.agenda-break .time-slot { color: #999; }
+.coffee-icon { font-size: 23px; line-height: 1; }
+.agenda-more { color: #86151e; font-weight: 700; margin: 15px 12px 8px; }
+.agenda-note { color: #777; font-size: 13px; font-style: italic; margin: 8px 12px 0; }
+.agenda-speaker { display: block; color: #777; font-size: 13px; margin-top: 3px; }
+.home-agenda-cards .day-card { height: 100%; }
+.home-agenda-cards .day-card p { line-height: 1.45; margin: 9px 0; overflow-wrap: anywhere; }
+.home-agenda-cards .agenda-more { margin: 10px 0 0; }
+.home-sidebar, .home-sidebar .sidebar-box, .home-sidebar .quick-link { min-width: 0; }
+.home-sidebar .quick-link { overflow-wrap: anywhere; }
+@media (max-width: 991px) {
+  .agenda-row, .agenda-break { grid-template-columns: 160px 28px minmax(0, 1fr); column-gap: 10px; }
+  .agenda-row .time-slot, .agenda-break .time-slot { font-size: 15px; }
+  .agenda-content h4 { font-size: 17px; }
+}
+@media (max-width: 600px) {
+  .agenda-session { padding-left: 12px; }
+  .agenda-row, .agenda-break { grid-template-columns: 1fr; gap: 5px; padding: 12px 10px; }
+  .agenda-row .time-slot, .agenda-break .time-slot { font-size: 14px; }
+  .agenda-content { grid-column: 1; }
+  .coffee-icon { display: none; }
+  .agenda-content h4 { font-size: 16px; }
+  .agenda-content p { font-size: 14px; }
+}
+
+
+/* Homepage agenda summaries: keep presenter names inline with their presentation titles. */
+.home-agenda-cards .agenda-speaker { display: inline; font-size: inherit; margin: 0; }
+.home-agenda-note { font-weight: 700; margin: 12px 0 18px; }
