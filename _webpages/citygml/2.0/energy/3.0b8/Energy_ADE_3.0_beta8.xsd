@@ -72,6 +72,7 @@ version="3.0"
   <!-- ********************* -->
   <!-- Energy ADE  CodeLists -->
   <!-- NOTA BENE: For CodeLists, external XML files are generated. In this XSD file, they are all assigned the type gml:CodeType -->
+  <!-- together with this XSD file, all CodeLists are available online at: https://tudelft3d.github.io/Energy_ADE/_webpages/citygml/2.0/energy/3.0b8  -->
   <!-- ********************* -->
 
   <!-- *********************** -->
