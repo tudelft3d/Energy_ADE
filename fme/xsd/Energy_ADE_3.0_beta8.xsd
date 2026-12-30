@@ -7,7 +7,7 @@ XML Schema Definition (XSD) file for the
 
 CityGML Energy ADE 3.0 (beta 8)
 
-Last update: 2026-10-16
+Last update: 2026-12-30
 
 This schema file was first automatically generated using Shapechange 3.10 and
 successively manually checked, edited, restructured and annotated by means of 
@@ -44,10 +44,11 @@ xmlns:tun="http://www.opengis.net/citygml/tunnel/2.0"
 xmlns:veg="http://www.opengis.net/citygml/vegetation/2.0"
 xmlns:wtr="http://www.opengis.net/citygml/waterbody/2.0"
 elementFormDefault="qualified"
-xmlns:nrg3="http://3dcities.bk.tudelft.nl/citygml/2.0/energy/3.0"
-targetNamespace="http://3dcities.bk.tudelft.nl/citygml/2.0/energy/3.0" 
+xmlns:nrg3b8="https://tudelft3d.github.io/Energy_ADE/_webpages/citygml/2.0/energy/3.0b8"
+targetNamespace="https://tudelft3d.github.io/Energy_ADE/_webpages/citygml/2.0/energy/3.0b8" 
 version="3.0"
 >
+
   <annotation>
     <documentation>Energy ADE 3.0 (beta 8) for CityGML 2.0</documentation>
   </annotation>
@@ -146,7 +147,7 @@ version="3.0"
 
 
   <!-- ABSTRACT OPTICAL PROPERTY -->
-  <element abstract="true" name="AbstractOpticalProperty" substitutionGroup="gml:_Object" type="nrg3:AbstractOpticalProperty_Type"/>
+  <element abstract="true" name="AbstractOpticalProperty" substitutionGroup="gml:_Object" type="nrg3b8:AbstractOpticalProperty_Type"/>
   <complexType abstract="true" name="AbstractOpticalProperty_Type">
     <sequence>
       <element name="fraction" type="gml:ScaleType"></element>
@@ -154,55 +155,55 @@ version="3.0"
   </complexType>
   <complexType name="AbstractOpticalProperty_PropertyType">
     <sequence>
-      <element ref="nrg3:AbstractOpticalProperty"/>
+      <element ref="nrg3b8:AbstractOpticalProperty"/>
     </sequence>
   </complexType>
 
 
   <!-- ABSORPTANCE -->
-  <element name="Absorptance" substitutionGroup="nrg3:AbstractOpticalProperty" type="nrg3:AbsorptanceType"/>
+  <element name="Absorptance" substitutionGroup="nrg3b8:AbstractOpticalProperty" type="nrg3b8:AbsorptanceType"/>
   <complexType name="AbsorptanceType">
     <complexContent>
-      <extension base="nrg3:AbstractOpticalProperty_Type">
+      <extension base="nrg3b8:AbstractOpticalProperty_Type">
         <sequence>
-          <element name="wavelengthRange" type="nrg3:WavelengthRangeType"/>
+          <element name="wavelengthRange" type="nrg3b8:WavelengthRangeType"/>
         </sequence>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="AbsorptancePropertyType">
     <sequence>
-      <element ref="nrg3:Absorptance"/>
+      <element ref="nrg3b8:Absorptance"/>
     </sequence>
   </complexType>
 
 
   <!-- EMISSIVITY -->
-  <element name="Emissivity" substitutionGroup="nrg3:AbstractOpticalProperty" type="nrg3:EmissivityType"></element>
+  <element name="Emissivity" substitutionGroup="nrg3b8:AbstractOpticalProperty" type="nrg3b8:EmissivityType"></element>
   <complexType name="EmissivityType">
     <complexContent>
-      <extension base="nrg3:AbstractOpticalProperty_Type">
+      <extension base="nrg3b8:AbstractOpticalProperty_Type">
         <sequence>
-          <element name="surface" type="nrg3:SurfaceSideType"></element>
+          <element name="surface" type="nrg3b8:SurfaceSideType"></element>
         </sequence>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="EmissivityPropertyType">
     <sequence>
-      <element ref="nrg3:Emissivity"/>
+      <element ref="nrg3b8:Emissivity"/>
     </sequence>
   </complexType>
 
 
   <!-- REFLECTANCE -->
-  <element name="Reflectance" substitutionGroup="nrg3:AbstractOpticalProperty" type="nrg3:ReflectanceType"></element>
+  <element name="Reflectance" substitutionGroup="nrg3b8:AbstractOpticalProperty" type="nrg3b8:ReflectanceType"></element>
   <complexType name="ReflectanceType">
     <complexContent>
-      <extension base="nrg3:AbstractOpticalProperty_Type">
+      <extension base="nrg3b8:AbstractOpticalProperty_Type">
         <sequence>
-          <element name="surface" type="nrg3:SurfaceSideType"/>
-          <element name="wavelengthRange" type="nrg3:WavelengthRangeType">
+          <element name="surface" type="nrg3b8:SurfaceSideType"/>
+          <element name="wavelengthRange" type="nrg3b8:WavelengthRangeType">
           </element>
         </sequence>
       </extension>
@@ -210,31 +211,31 @@ version="3.0"
   </complexType>
   <complexType name="ReflectancePropertyType">
     <sequence>
-      <element ref="nrg3:Reflectance"/>
+      <element ref="nrg3b8:Reflectance"/>
     </sequence>
   </complexType>
 
 
   <!-- TRANSMITTANCE -->
-  <element name="Transmittance" substitutionGroup="nrg3:AbstractOpticalProperty" type="nrg3:TransmittanceType"></element>
+  <element name="Transmittance" substitutionGroup="nrg3b8:AbstractOpticalProperty" type="nrg3b8:TransmittanceType"></element>
   <complexType name="TransmittanceType">
     <complexContent>
-      <extension base="nrg3:AbstractOpticalProperty_Type">
+      <extension base="nrg3b8:AbstractOpticalProperty_Type">
         <sequence>
-          <element name="wavelengthRange" type="nrg3:WavelengthRangeType"></element>
+          <element name="wavelengthRange" type="nrg3b8:WavelengthRangeType"></element>
         </sequence>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="TransmittancePropertyType">
     <sequence>
-      <element ref="nrg3:Transmittance"/>
+      <element ref="nrg3b8:Transmittance"/>
     </sequence>
   </complexType>
 
 
   <!-- ABSTRACT QUALIFIED ATTRIBUTE -->
-  <element abstract="true" name="AbstractQualifiedAttribute" substitutionGroup="gml:_Object" type="nrg3:AbstractQualifiedAttributeType"></element>
+  <element abstract="true" name="AbstractQualifiedAttribute" substitutionGroup="gml:_Object" type="nrg3b8:AbstractQualifiedAttributeType"></element>
   <complexType abstract="true" name="AbstractQualifiedAttributeType">
     <sequence>
       <element minOccurs="0" name="description" type="string"/>
@@ -244,16 +245,16 @@ version="3.0"
   </complexType>
   <complexType name="AbstractQualifiedAttributePropertyType">
     <sequence>
-      <element ref="nrg3:AbstractQualifiedAttribute"/>
+      <element ref="nrg3b8:AbstractQualifiedAttribute"/>
     </sequence>
   </complexType>
 
 
   <!-- QUALIFIED AREA -->
-  <element name="QualifiedArea" substitutionGroup="nrg3:AbstractQualifiedAttribute" type="nrg3:QualifiedAreaType"></element>
+  <element name="QualifiedArea" substitutionGroup="nrg3b8:AbstractQualifiedAttribute" type="nrg3b8:QualifiedAreaType"></element>
   <complexType name="QualifiedAreaType">
     <complexContent>
-      <extension base="nrg3:AbstractQualifiedAttributeType">
+      <extension base="nrg3b8:AbstractQualifiedAttributeType">
         <sequence>
           <element name="type" type="gml:CodeType"/>
         </sequence>
@@ -262,16 +263,16 @@ version="3.0"
   </complexType>
   <complexType name="QualifiedAreaPropertyType">
     <sequence>
-      <element ref="nrg3:QualifiedArea"/>
+      <element ref="nrg3b8:QualifiedArea"/>
     </sequence>
   </complexType>
 
 
   <!-- QUALIFIED HEIGHT -->
-  <element name="QualifiedHeight" substitutionGroup="nrg3:AbstractQualifiedAttribute" type="nrg3:QualifiedHeightType"></element>
+  <element name="QualifiedHeight" substitutionGroup="nrg3b8:AbstractQualifiedAttribute" type="nrg3b8:QualifiedHeightType"></element>
   <complexType name="QualifiedHeightType">
     <complexContent>
-      <extension base="nrg3:AbstractQualifiedAttributeType">
+      <extension base="nrg3b8:AbstractQualifiedAttributeType">
         <sequence>
           <element name="type" type="gml:CodeType"/>
         </sequence>
@@ -280,16 +281,16 @@ version="3.0"
   </complexType>
   <complexType name="QualifiedHeightPropertyType">
     <sequence>
-      <element ref="nrg3:QualifiedHeight"/>
+      <element ref="nrg3b8:QualifiedHeight"/>
     </sequence>
   </complexType>
 
 
   <!-- QUALIFIED VOLUME -->
-  <element name="QualifiedVolume" substitutionGroup="nrg3:AbstractQualifiedAttribute" type="nrg3:QualifiedVolumeType"></element>
+  <element name="QualifiedVolume" substitutionGroup="nrg3b8:AbstractQualifiedAttribute" type="nrg3b8:QualifiedVolumeType"></element>
   <complexType name="QualifiedVolumeType">
     <complexContent>
-      <extension base="nrg3:AbstractQualifiedAttributeType">
+      <extension base="nrg3b8:AbstractQualifiedAttributeType">
         <sequence>
           <element name="type" type="gml:CodeType"/>
         </sequence>
@@ -298,13 +299,13 @@ version="3.0"
   </complexType>
   <complexType name="QualifiedVolumePropertyType">
     <sequence>
-      <element ref="nrg3:QualifiedVolume"/>
+      <element ref="nrg3b8:QualifiedVolume"/>
     </sequence>
   </complexType>
 
 
   <!-- INDICATOR -->
-  <element name="Indicator" substitutionGroup="gml:_Object" type="nrg3:IndicatorType"/>
+  <element name="Indicator" substitutionGroup="gml:_Object" type="nrg3b8:IndicatorType"/>
   <complexType name="IndicatorType">
     <sequence>
       <element name="type" type="gml:CodeType"/>
@@ -316,13 +317,13 @@ version="3.0"
   </complexType>
   <complexType name="IndicatorPropertyType">
     <sequence>
-      <element ref="nrg3:Indicator"/>
+      <element ref="nrg3b8:Indicator"/>
     </sequence>
   </complexType>
 
 
   <!-- TIMESTAMPED VALUE -->
-  <element name="TimestampedValue" substitutionGroup="gml:_Object" type="nrg3:TimestampedValueType"/>
+  <element name="TimestampedValue" substitutionGroup="gml:_Object" type="nrg3b8:TimestampedValueType"/>
   <complexType name="TimestampedValueType">
     <sequence>
       <element name="timestamp" type="dateTime"/>
@@ -331,13 +332,13 @@ version="3.0"
   </complexType>
   <complexType name="TimestampedValuePropertyType">
     <sequence>
-      <element ref="nrg3:TimestampedValue"/>
+      <element ref="nrg3b8:TimestampedValue"/>
     </sequence>
   </complexType>
 
 
   <!-- GENERIC TIME VALUE PAIR -->
-  <element name="GenericTimeValue" substitutionGroup="gml:_Object" type="nrg3:GenericTimeValueType"/>
+  <element name="GenericTimeValue" substitutionGroup="gml:_Object" type="nrg3b8:GenericTimeValueType"/>
   <complexType name="GenericTimeValueType">
     <sequence>
       <element minOccurs="0" name="startTime" type="time"/>
@@ -348,14 +349,14 @@ version="3.0"
   </complexType>
   <complexType name="GenericTimeValuePropertyType">
     <sequence>
-      <element ref="nrg3:GenericTimeValue"/>
+      <element ref="nrg3b8:GenericTimeValue"/>
     </sequence>
   </complexType>
 
 
   <!-- METADATA -->
-  <!-- <element name="Metadata" substitutionGroup="gml:_Object" type="nrg3:MetadataType"/> -->
-  <element name="Metadata" substitutionGroup="gml:metaDataProperty" type="nrg3:MetadataType"/>
+  <!-- <element name="Metadata" substitutionGroup="gml:_Object" type="nrg3b8:MetadataType"/> -->
+  <element name="Metadata" substitutionGroup="gml:metaDataProperty" type="nrg3b8:MetadataType"/>
   <complexType name="MetadataType">
     <complexContent>
       <extension base="gml:MetaDataPropertyType">
@@ -371,18 +372,18 @@ version="3.0"
   </complexType>
   <complexType name="MetadataPropertyType">
     <sequence>
-      <element ref="nrg3:Metadata"/>
+      <element ref="nrg3b8:Metadata"/>
     </sequence>
   </complexType>
 
 
   <!-- CITYOBJECT RELATION (edited manually) -->
-  <element name="CityObjectRelation" substitutionGroup="gml:_Object" type="nrg3:CityObjectRelationType"/>
+  <element name="CityObjectRelation" substitutionGroup="gml:_Object" type="nrg3b8:CityObjectRelationType"/>
   <complexType name="CityObjectRelationType">
     <sequence>
       <element name="relationType" type="gml:CodeType"/>
       <!-- BEGIN: Edited manually -->
-      <element name="relatedTo" type="nrg3:AbstractCityObjectPropertyType">
+      <element name="relatedTo" type="nrg3b8:AbstractCityObjectPropertyType">
         <annotation>
           <appinfo>
             <taggedValue tag="relationType">association</taggedValue>
@@ -394,7 +395,7 @@ version="3.0"
   </complexType>
   <complexType name="CityObjectRelationPropertyType">
     <sequence>
-      <element minOccurs="0" ref="nrg3:CityObjectRelation"/>
+      <element minOccurs="0" ref="nrg3b8:CityObjectRelation"/>
     </sequence>
   </complexType>
 
@@ -413,7 +414,7 @@ version="3.0"
 
 
   <!-- ABSTRACT LAYERED CONSTRUCTION -->
-  <element abstract="true" name="AbstractLayeredConstruction" substitutionGroup="core:_CityObject" type="nrg3:AbstractLayeredConstructionType"/>
+  <element abstract="true" name="AbstractLayeredConstruction" substitutionGroup="core:_CityObject" type="nrg3b8:AbstractLayeredConstructionType"/>
   <complexType abstract="true" name="AbstractLayeredConstructionType">
     <complexContent>
       <extension base="core:AbstractCityObjectType">
@@ -423,14 +424,14 @@ version="3.0"
   </complexType>
   <complexType name="AbstractLayeredConstructionPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:AbstractLayeredConstruction"/>
+      <element ref="nrg3b8:AbstractLayeredConstruction"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- ABSTRACT SCHEDULE -->
-  <element abstract="true" name="AbstractSchedule" substitutionGroup="core:_CityObject" type="nrg3:AbstractScheduleType"/>
+  <element abstract="true" name="AbstractSchedule" substitutionGroup="core:_CityObject" type="nrg3b8:AbstractScheduleType"/>
   <complexType abstract="true" name="AbstractScheduleType">
     <complexContent>
       <extension base="core:AbstractCityObjectType">
@@ -447,40 +448,40 @@ version="3.0"
   </complexType>
   <complexType name="AbstractSchedulePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:AbstractSchedule"/>
+      <element ref="nrg3b8:AbstractSchedule"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- ABSTRACT TIME SERIES -->
-  <element abstract="true" name="AbstractTimeSeries" substitutionGroup="core:_CityObject" type="nrg3:AbstractTimeSeriesType"></element>
+  <element abstract="true" name="AbstractTimeSeries" substitutionGroup="core:_CityObject" type="nrg3b8:AbstractTimeSeriesType"></element>
   <complexType abstract="true" name="AbstractTimeSeriesType">
     <complexContent>
       <extension base="core:AbstractCityObjectType">
         <sequence>
-          <element minOccurs="0" name="interpolationType" type="nrg3:InterpolationTypeValueType"/>
+          <element minOccurs="0" name="interpolationType" type="nrg3b8:InterpolationTypeValueType"/>
         </sequence>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="AbstractTimeSeriesPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:AbstractTimeSeries"/>
+      <element ref="nrg3b8:AbstractTimeSeries"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- DEVICE OPERATION -->
-  <element name="DeviceOperation" substitutionGroup="core:_CityObject" type="nrg3:DeviceOperationType"></element>
+  <element name="DeviceOperation" substitutionGroup="core:_CityObject" type="nrg3b8:DeviceOperationType"></element>
   <complexType name="DeviceOperationType">
     <complexContent>
       <extension base="core:AbstractCityObjectType">
         <sequence>
           <element name="type" type="gml:CodeType"></element>
           <element minOccurs="0" name="yearlyGlobalEfficiency" type="double"/>
-          <element minOccurs="0" name="schedule" type="nrg3:AbstractSchedulePropertyType">
+          <element minOccurs="0" name="schedule" type="nrg3b8:AbstractSchedulePropertyType">
             <annotation>
               <appinfo>
                 <taggedValue tag="relationType">aggregation</taggedValue>
@@ -493,21 +494,21 @@ version="3.0"
   </complexType>
   <complexType name="DeviceOperationPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:DeviceOperation"/>
+      <element ref="nrg3b8:DeviceOperation"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- INTERVENTION -->
-  <element name="Intervention" substitutionGroup="core:_CityObject" type="nrg3:InterventionType"></element>
+  <element name="Intervention" substitutionGroup="core:_CityObject" type="nrg3b8:InterventionType"></element>
   <complexType name="InterventionType">
     <complexContent>
       <extension base="core:AbstractCityObjectType">
         <sequence>
           <element name="type" type="gml:CodeType"/>
           <element minOccurs="0" name="action" type="gml:CodeType"/>
-          <element minOccurs="0" name="priorityLevel" type="nrg3:PriorityLevelValueType"/>
+          <element minOccurs="0" name="priorityLevel" type="nrg3b8:PriorityLevelValueType"/>
           <element minOccurs="0" name="plannedStartDate" type="date"/>
           <element minOccurs="0" name="plannedEndDate" type="date"/>
           <element minOccurs="0" name="actualStartDate" type="date"/>
@@ -520,14 +521,14 @@ version="3.0"
   </complexType>
   <complexType name="InterventionPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:Intervention"/>
+      <element ref="nrg3b8:Intervention"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- SENSOR DATA -->
-  <element name="SensorData" substitutionGroup="core:_CityObject" type="nrg3:SensorDataType"></element>
+  <element name="SensorData" substitutionGroup="core:_CityObject" type="nrg3b8:SensorDataType"></element>
   <complexType name="SensorDataType">
     <complexContent>
       <extension base="core:AbstractCityObjectType">
@@ -535,7 +536,7 @@ version="3.0"
           <element name="type" type="gml:CodeType"/>
           <element minOccurs="0" name="valueType" type="gml:CodeType"></element>
           <element minOccurs="0" name="yearlyValue" type="gml:MeasureType"/>
-          <element minOccurs="0" name="timeDependentValues" type="nrg3:AbstractTimeSeriesPropertyType">
+          <element minOccurs="0" name="timeDependentValues" type="nrg3b8:AbstractTimeSeriesPropertyType">
             <annotation>
               <appinfo>
                 <taggedValue tag="relationType">composition</taggedValue>
@@ -548,14 +549,14 @@ version="3.0"
   </complexType>
   <complexType name="SensorDataPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:SensorData"/>
+      <element ref="nrg3b8:SensorData"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- ABSTRACT RESOURCE -->
-  <element abstract="true" name="AbstractResource" substitutionGroup="core:_CityObject" type="nrg3:AbstractResourceType"/>
+  <element abstract="true" name="AbstractResource" substitutionGroup="core:_CityObject" type="nrg3b8:AbstractResourceType"/>
   <complexType abstract="true" name="AbstractResourceType">
     <complexContent>
       <extension base="core:AbstractCityObjectType">
@@ -570,28 +571,28 @@ version="3.0"
           <element minOccurs="0" name="expense" type="gml:MeasureType"/>
           <element minOccurs="0" name="revenue" type="gml:MeasureType"/>
           <element minOccurs="0" name="co2Equivalent" type="gml:MeasureType"/>
-          <element minOccurs="0" name="timeDependentAmount" type="nrg3:AbstractTimeSeriesPropertyType">
+          <element minOccurs="0" name="timeDependentAmount" type="nrg3b8:AbstractTimeSeriesPropertyType">
             <annotation>
               <appinfo>
                 <taggedValue tag="relationType">composition</taggedValue>
               </appinfo>
             </annotation>
           </element>
-          <element minOccurs="0" name="timeDependentExpense" type="nrg3:AbstractTimeSeriesPropertyType">
+          <element minOccurs="0" name="timeDependentExpense" type="nrg3b8:AbstractTimeSeriesPropertyType">
             <annotation>
               <appinfo>
                 <taggedValue tag="relationType">composition</taggedValue>
               </appinfo>
             </annotation>
           </element>
-          <element minOccurs="0" name="timeDependentRevenue" type="nrg3:AbstractTimeSeriesPropertyType">
+          <element minOccurs="0" name="timeDependentRevenue" type="nrg3b8:AbstractTimeSeriesPropertyType">
             <annotation>
               <appinfo>
                 <taggedValue tag="relationType">composition</taggedValue>
               </appinfo>
             </annotation>
           </element>
-          <element minOccurs="0" name="amountBasedOn" type="nrg3:AbstractSchedulePropertyType">
+          <element minOccurs="0" name="amountBasedOn" type="nrg3b8:AbstractSchedulePropertyType">
             <annotation>
               <appinfo>
                 <taggedValue tag="relationType">aggregation</taggedValue>
@@ -604,14 +605,14 @@ version="3.0"
   </complexType>
   <complexType name="AbstractResourcePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:AbstractResource"/>
+      <element ref="nrg3b8:AbstractResource"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- UTILITY NETWORK CONNECTION -->
-  <element name="UtilityNetworkConnection" substitutionGroup="core:_CityObject" type="nrg3:UtilityNetworkConnectionType"/>
+  <element name="UtilityNetworkConnection" substitutionGroup="core:_CityObject" type="nrg3b8:UtilityNetworkConnectionType"/>
   <complexType name="UtilityNetworkConnectionType">
     <complexContent>
       <extension base="core:AbstractCityObjectType">
@@ -627,7 +628,7 @@ version="3.0"
   </complexType>
   <complexType name="UtilityNetworkConnectionPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:UtilityNetworkConnection"/>
+      <element ref="nrg3b8:UtilityNetworkConnection"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
@@ -639,10 +640,10 @@ version="3.0"
 
 
   <!-- ABSTRACT TIME SERIES FILE -->
-  <element abstract="true" name="AbstractTimeSeriesFile" substitutionGroup="nrg3:AbstractTimeSeries" type="nrg3:AbstractTimeSeriesFileType"/>
+  <element abstract="true" name="AbstractTimeSeriesFile" substitutionGroup="nrg3b8:AbstractTimeSeries" type="nrg3b8:AbstractTimeSeriesFileType"/>
   <complexType abstract="true" name="AbstractTimeSeriesFileType">
     <complexContent>
-      <extension base="nrg3:AbstractTimeSeriesType">
+      <extension base="nrg3b8:AbstractTimeSeriesType">
         <sequence>
           <element name="uom" type="gml:UnitOfMeasureType"></element>
           <element name="fileLocation" type="anyURI"></element>
@@ -659,17 +660,17 @@ version="3.0"
   </complexType>
   <complexType name="AbstractTimeSeriesFilePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:AbstractTimeSeriesFile"/>
+      <element ref="nrg3b8:AbstractTimeSeriesFile"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- REGULAR TIME SERIES -->
-  <element name="RegularTimeSeries" substitutionGroup="nrg3:AbstractTimeSeries" type="nrg3:RegularTimeSeriesType"></element>
+  <element name="RegularTimeSeries" substitutionGroup="nrg3b8:AbstractTimeSeries" type="nrg3b8:RegularTimeSeriesType"></element>
   <complexType name="RegularTimeSeriesType">
     <complexContent>
-      <extension base="nrg3:AbstractTimeSeriesType">
+      <extension base="nrg3b8:AbstractTimeSeriesType">
         <sequence>
           <element name="startTimestamp" type="dateTime"/>
           <element name="endTimestamp" type="dateTime"/>
@@ -681,17 +682,17 @@ version="3.0"
   </complexType>
   <complexType name="RegularTimeSeriesPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:RegularTimeSeries"/>
+      <element ref="nrg3b8:RegularTimeSeries"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- REGULAR TIME SERIES FILE -->
-  <element name="RegularTimeSeriesFile" substitutionGroup="nrg3:AbstractTimeSeriesFile" type="nrg3:RegularTimeSeriesFileType"></element>
+  <element name="RegularTimeSeriesFile" substitutionGroup="nrg3b8:AbstractTimeSeriesFile" type="nrg3b8:RegularTimeSeriesFileType"></element>
   <complexType name="RegularTimeSeriesFileType">
     <complexContent>
-      <extension base="nrg3:AbstractTimeSeriesFileType">
+      <extension base="nrg3b8:AbstractTimeSeriesFileType">
         <sequence>
           <element name="startTimestamp" type="dateTime"></element>
           <element name="endTimestamp" type="dateTime"></element>
@@ -702,17 +703,17 @@ version="3.0"
   </complexType>
   <complexType name="RegularTimeSeriesFilePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:RegularTimeSeriesFile"/>
+      <element ref="nrg3b8:RegularTimeSeriesFile"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- TYPICAL VALUES REGULAR TIME SERIES -->
-  <element name="TypicalValuesRegularTimeSeries" substitutionGroup="nrg3:AbstractTimeSeries" type="nrg3:TypicalValuesRegularTimeSeriesType"></element>
+  <element name="TypicalValuesRegularTimeSeries" substitutionGroup="nrg3b8:AbstractTimeSeries" type="nrg3b8:TypicalValuesRegularTimeSeriesType"></element>
   <complexType name="TypicalValuesRegularTimeSeriesType">
     <complexContent>
-      <extension base="nrg3:AbstractTimeSeriesType">
+      <extension base="nrg3b8:AbstractTimeSeriesType">
         <sequence>
           <element minOccurs="0" name="startTime" type="time"/>
           <element minOccurs="0" name="startDay" type="integer"/>
@@ -726,17 +727,17 @@ version="3.0"
   </complexType>
   <complexType name="TypicalValuesRegularTimeSeriesPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:TypicalValuesRegularTimeSeries"/>
+      <element ref="nrg3b8:TypicalValuesRegularTimeSeries"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- TYPICAL VALUES REGULAR TIME SERIES FILE -->
-  <element name="TypicalValuesRegularTimeSeriesFile" substitutionGroup="nrg3:AbstractTimeSeriesFile" type="nrg3:TypicalValuesRegularTimeSeriesFileType"></element>
+  <element name="TypicalValuesRegularTimeSeriesFile" substitutionGroup="nrg3b8:AbstractTimeSeriesFile" type="nrg3b8:TypicalValuesRegularTimeSeriesFileType"></element>
   <complexType name="TypicalValuesRegularTimeSeriesFileType">
     <complexContent>
-      <extension base="nrg3:AbstractTimeSeriesFileType">
+      <extension base="nrg3b8:AbstractTimeSeriesFileType">
         <sequence>
           <element minOccurs="0" name="startTime" type="time"/>
           <element minOccurs="0" name="startDay" type="integer"/>
@@ -749,17 +750,17 @@ version="3.0"
   </complexType>
   <complexType name="TypicalValuesRegularTimeSeriesFilePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:TypicalValuesRegularTimeSeriesFile"/>
+      <element ref="nrg3b8:TypicalValuesRegularTimeSeriesFile"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- SENSOR CONNECTION -->
-  <element name="SensorConnection" substitutionGroup="nrg3:AbstractTimeSeries" type="nrg3:SensorConnectionType"></element>
+  <element name="SensorConnection" substitutionGroup="nrg3b8:AbstractTimeSeries" type="nrg3b8:SensorConnectionType"></element>
   <complexType name="SensorConnectionType">
     <complexContent>
-      <extension base="nrg3:AbstractTimeSeriesType">
+      <extension base="nrg3b8:AbstractTimeSeriesType">
         <sequence>
           <element name="temporalExtent" type="gml:TimeIntervalLengthType"></element>
           <element name="connectionType" type="gml:CodeType"></element>
@@ -781,17 +782,17 @@ version="3.0"
   </complexType>
   <complexType name="SensorConnectionPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:SensorConnection"/>
+      <element ref="nrg3b8:SensorConnection"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- MONTHLY TIME SERIES -->
-  <element name="MonthlyTimeSeries" substitutionGroup="nrg3:AbstractTimeSeries" type="nrg3:MonthlyTimeSeriesType"/>
+  <element name="MonthlyTimeSeries" substitutionGroup="nrg3b8:AbstractTimeSeries" type="nrg3b8:MonthlyTimeSeriesType"/>
   <complexType name="MonthlyTimeSeriesType">
     <complexContent>
-      <extension base="nrg3:AbstractTimeSeriesType">
+      <extension base="nrg3b8:AbstractTimeSeriesType">
         <sequence>
           <element name="startDate" type="date"/>
           <element name="endDate" type="date"/>
@@ -802,17 +803,17 @@ version="3.0"
   </complexType>
   <complexType name="MonthlyTimeSeriesPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:MonthlyTimeSeries"/>
+      <element ref="nrg3b8:MonthlyTimeSeries"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- MONTHLY TIME SERIES FILE -->
-  <element name="MonthlyTimeSeriesFile" substitutionGroup="nrg3:AbstractTimeSeriesFile" type="nrg3:MonthlyTimeSeriesFileType"></element>
+  <element name="MonthlyTimeSeriesFile" substitutionGroup="nrg3b8:AbstractTimeSeriesFile" type="nrg3b8:MonthlyTimeSeriesFileType"></element>
   <complexType name="MonthlyTimeSeriesFileType">
     <complexContent>
-      <extension base="nrg3:AbstractTimeSeriesFileType">
+      <extension base="nrg3b8:AbstractTimeSeriesFileType">
         <sequence>
           <element name="startDate" type="date"></element>
           <element name="endDate" type="date"></element>
@@ -822,17 +823,17 @@ version="3.0"
   </complexType>
   <complexType name="MonthlyTimeSeriesFilePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:MonthlyTimeSeriesFile"/>
+      <element ref="nrg3b8:MonthlyTimeSeriesFile"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- TYPICAL VALUES MONTHLY TIME SERIES -->
-  <element name="TypicalValuesMonthlyTimeSeries" substitutionGroup="nrg3:AbstractTimeSeries" type="nrg3:TypicalValuesMonthlyTimeSeriesType"/>
+  <element name="TypicalValuesMonthlyTimeSeries" substitutionGroup="nrg3b8:AbstractTimeSeries" type="nrg3b8:TypicalValuesMonthlyTimeSeriesType"/>
   <complexType name="TypicalValuesMonthlyTimeSeriesType">
     <complexContent>
-      <extension base="nrg3:AbstractTimeSeriesType">
+      <extension base="nrg3b8:AbstractTimeSeriesType">
         <sequence>
           <element name="startMonth" type="integer" default="1"/>
           <element name="temporalExtent" type="gml:TimeIntervalLengthType"/>
@@ -843,17 +844,17 @@ version="3.0"
   </complexType>
   <complexType name="TypicalValuesMonthlyTimeSeriesPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:TypicalValuesMonthlyTimeSeries"/>
+      <element ref="nrg3b8:TypicalValuesMonthlyTimeSeries"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- TYPICAL VALUES MONTHLY TIME SERIES FILE -->
-  <element name="TypicalValuesMonthlyTimeSeriesFile" substitutionGroup="nrg3:AbstractTimeSeriesFile" type="nrg3:TypicalValuesMonthlyTimeSeriesFileType"></element>
+  <element name="TypicalValuesMonthlyTimeSeriesFile" substitutionGroup="nrg3b8:AbstractTimeSeriesFile" type="nrg3b8:TypicalValuesMonthlyTimeSeriesFileType"></element>
   <complexType name="TypicalValuesMonthlyTimeSeriesFileType">
     <complexContent>
-      <extension base="nrg3:AbstractTimeSeriesFileType">
+      <extension base="nrg3b8:AbstractTimeSeriesFileType">
         <sequence>
           <element name="startMonth" type="integer" default="1"/>
           <element name="temporalExtent" type="gml:TimeIntervalLengthType"></element>
@@ -863,37 +864,37 @@ version="3.0"
   </complexType>
   <complexType name="TypicalValuesMonthlyTimeSeriesFilePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:TypicalValuesMonthlyTimeSeriesFile"/>
+      <element ref="nrg3b8:TypicalValuesMonthlyTimeSeriesFile"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- IRREGULAR TIME SERIES -->
-  <element name="IrregularTimeSeries" substitutionGroup="nrg3:AbstractTimeSeries" type="nrg3:IrregularTimeSeriesType"/>
+  <element name="IrregularTimeSeries" substitutionGroup="nrg3b8:AbstractTimeSeries" type="nrg3b8:IrregularTimeSeriesType"/>
   <complexType name="IrregularTimeSeriesType">
     <complexContent>
-      <extension base="nrg3:AbstractTimeSeriesType">
+      <extension base="nrg3b8:AbstractTimeSeriesType">
         <sequence>
           <element name="uom" type="gml:UnitOfMeasureType"/>
-          <element maxOccurs="unbounded" name="contains" type="nrg3:TimestampedValuePropertyType"/>
+          <element maxOccurs="unbounded" name="contains" type="nrg3b8:TimestampedValuePropertyType"/>
         </sequence>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="IrregularTimeSeriesPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:IrregularTimeSeries"/>
+      <element ref="nrg3b8:IrregularTimeSeries"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- IRREGULAR TIME SERIES FILE -->
-  <element name="IrregularTimeSeriesFile" substitutionGroup="nrg3:AbstractTimeSeriesFile" type="nrg3:IrregularTimeSeriesFileType"></element>
+  <element name="IrregularTimeSeriesFile" substitutionGroup="nrg3b8:AbstractTimeSeriesFile" type="nrg3b8:IrregularTimeSeriesFileType"></element>
   <complexType name="IrregularTimeSeriesFileType">
     <complexContent>
-      <extension base="nrg3:AbstractTimeSeriesFileType">
+      <extension base="nrg3b8:AbstractTimeSeriesFileType">
         <sequence>
           <element name="timestampColumnNumber" type="integer"/>
           <element minOccurs="0" name="timestampColumnName" type="string"/>
@@ -903,37 +904,37 @@ version="3.0"
   </complexType>
   <complexType name="IrregularTimeSeriesFilePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:IrregularTimeSeriesFile"/>
+      <element ref="nrg3b8:IrregularTimeSeriesFile"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- TYPICAL VALUES IRREGULAR TIME SERIES -->
-  <element name="TypicalValuesIrregularTimeSeries" substitutionGroup="nrg3:AbstractTimeSeries" type="nrg3:TypicalValuesIrregularTimeSeriesType"/>
+  <element name="TypicalValuesIrregularTimeSeries" substitutionGroup="nrg3b8:AbstractTimeSeries" type="nrg3b8:TypicalValuesIrregularTimeSeriesType"/>
   <complexType name="TypicalValuesIrregularTimeSeriesType">
     <complexContent>
-      <extension base="nrg3:AbstractTimeSeriesType">
+      <extension base="nrg3b8:AbstractTimeSeriesType">
         <sequence>
           <element name="uom" type="gml:UnitOfMeasureType"/>
-          <element maxOccurs="unbounded" name="contains" type="nrg3:GenericTimeValuePropertyType"/>
+          <element maxOccurs="unbounded" name="contains" type="nrg3b8:GenericTimeValuePropertyType"/>
         </sequence>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="TypicalValuesIrregularTimeSeriesPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:TypicalValuesIrregularTimeSeries"/>
+      <element ref="nrg3b8:TypicalValuesIrregularTimeSeries"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- TYPICAL VALUES IRREGULAR TIME SERIES FILE -->
-  <element name="TypicalValuesIrregularTimeSeriesFile" substitutionGroup="nrg3:AbstractTimeSeriesFile" type="nrg3:TypicalValuesIrregularTimeSeriesFileType"></element>
+  <element name="TypicalValuesIrregularTimeSeriesFile" substitutionGroup="nrg3b8:AbstractTimeSeriesFile" type="nrg3b8:TypicalValuesIrregularTimeSeriesFileType"></element>
   <complexType name="TypicalValuesIrregularTimeSeriesFileType">
     <complexContent>
-      <extension base="nrg3:AbstractTimeSeriesFileType">
+      <extension base="nrg3b8:AbstractTimeSeriesFileType">
         <sequence>
           <element minOccurs="0" name="timeColumnNumber" type="integer"/>
           <element minOccurs="0" name="timeColumnName" type="string"/>
@@ -947,7 +948,7 @@ version="3.0"
   </complexType>
   <complexType name="TypicalValuesIrregularTimeSeriesFilePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:TypicalValuesIrregularTimeSeriesFile"/>
+      <element ref="nrg3b8:TypicalValuesIrregularTimeSeriesFile"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
@@ -959,27 +960,27 @@ version="3.0"
 
 
   <!-- ABSTRACT ATOMIC SCHEDULE -->
-  <element abstract="true" name="AbstractAtomicSchedule" substitutionGroup="nrg3:AbstractSchedule" type="nrg3:AbstractAtomicScheduleType"/>
+  <element abstract="true" name="AbstractAtomicSchedule" substitutionGroup="nrg3b8:AbstractSchedule" type="nrg3b8:AbstractAtomicScheduleType"/>
   <complexType abstract="true" name="AbstractAtomicScheduleType">
     <complexContent>
-      <extension base="nrg3:AbstractScheduleType">
+      <extension base="nrg3b8:AbstractScheduleType">
         <sequence/>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="AbstractAtomicSchedulePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:AbstractAtomicSchedule"/>
+      <element ref="nrg3b8:AbstractAtomicSchedule"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- CONSTANCT VALUE SCHEDULE -->
-  <element name="ConstantValueSchedule" substitutionGroup="nrg3:AbstractAtomicSchedule" type="nrg3:ConstantValueScheduleType"/>
+  <element name="ConstantValueSchedule" substitutionGroup="nrg3b8:AbstractAtomicSchedule" type="nrg3b8:ConstantValueScheduleType"/>
   <complexType name="ConstantValueScheduleType">
     <complexContent>
-      <extension base="nrg3:AbstractAtomicScheduleType">
+      <extension base="nrg3b8:AbstractAtomicScheduleType">
         <sequence>
           <element name="value" type="gml:MeasureType"/>
         </sequence>
@@ -988,19 +989,19 @@ version="3.0"
   </complexType>
   <complexType name="ConstantValueSchedulePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:ConstantValueSchedule"/>
+      <element ref="nrg3b8:ConstantValueSchedule"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- TIME SERIES SCHEDULE -->
-  <element name="TimeSeriesSchedule" substitutionGroup="nrg3:AbstractAtomicSchedule" type="nrg3:TimeSeriesScheduleType"/>
+  <element name="TimeSeriesSchedule" substitutionGroup="nrg3b8:AbstractAtomicSchedule" type="nrg3b8:TimeSeriesScheduleType"/>
   <complexType name="TimeSeriesScheduleType">
     <complexContent>
-      <extension base="nrg3:AbstractAtomicScheduleType">
+      <extension base="nrg3b8:AbstractAtomicScheduleType">
         <sequence>
-          <element name="timeDependentValues" type="nrg3:AbstractTimeSeriesPropertyType">
+          <element name="timeDependentValues" type="nrg3b8:AbstractTimeSeriesPropertyType">
             <annotation>
               <appinfo>
                 <taggedValue tag="relationType">composition</taggedValue>
@@ -1013,17 +1014,17 @@ version="3.0"
   </complexType>
   <complexType name="TimeSeriesSchedulePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:TimeSeriesSchedule"/>
+      <element ref="nrg3b8:TimeSeriesSchedule"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- DUAL VALUE SCHEDULE -->
-  <element name="DualValueSchedule" substitutionGroup="nrg3:AbstractAtomicSchedule" type="nrg3:DualValueScheduleType"/>
+  <element name="DualValueSchedule" substitutionGroup="nrg3b8:AbstractAtomicSchedule" type="nrg3b8:DualValueScheduleType"/>
   <complexType name="DualValueScheduleType">
     <complexContent>
-      <extension base="nrg3:AbstractAtomicScheduleType">
+      <extension base="nrg3b8:AbstractAtomicScheduleType">
         <sequence>
           <element name="idleValue" type="gml:MeasureType"/>
           <element name="usageValue" type="gml:MeasureType"/>
@@ -1035,19 +1036,19 @@ version="3.0"
   </complexType>
   <complexType name="DualValueSchedulePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:DualValueSchedule"/>
+      <element ref="nrg3b8:DualValueSchedule"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- COMPOSITE SCHEDULE -->
-  <element name="CompositeSchedule" substitutionGroup="nrg3:AbstractSchedule" type="nrg3:CompositeScheduleType"></element>
+  <element name="CompositeSchedule" substitutionGroup="nrg3b8:AbstractSchedule" type="nrg3b8:CompositeScheduleType"></element>
   <complexType name="CompositeScheduleType">
     <complexContent>
-      <extension base="nrg3:AbstractScheduleType">
+      <extension base="nrg3b8:AbstractScheduleType">
         <sequence>
-          <element maxOccurs="unbounded" name="scheduleComponent" type="nrg3:ScheduleComponentPropertyType">
+          <element maxOccurs="unbounded" name="scheduleComponent" type="nrg3b8:ScheduleComponentPropertyType">
             <annotation>
               <appinfo>
                 <taggedValue tag="relationType">composition</taggedValue>
@@ -1060,14 +1061,14 @@ version="3.0"
   </complexType>
   <complexType name="CompositeSchedulePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:CompositeSchedule"/>
+      <element ref="nrg3b8:CompositeSchedule"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- SCHEDULE COMPONENT -->
-  <element name="ScheduleComponent" substitutionGroup="core:_CityObject" type="nrg3:ScheduleComponentType"></element>
+  <element name="ScheduleComponent" substitutionGroup="core:_CityObject" type="nrg3b8:ScheduleComponentType"></element>
   <complexType name="ScheduleComponentType">
     <complexContent>
       <extension base="core:AbstractCityObjectType">
@@ -1075,7 +1076,7 @@ version="3.0"
           <element name="type" type="gml:CodeType"/>
           <element default="1" name="repetitions" type="integer"/>
           <element minOccurs="0" name="additionalGap" type="gml:TimeIntervalLengthType"/>
-          <element name="scheduleComponentMember" type="nrg3:AbstractSchedulePropertyType">
+          <element name="scheduleComponentMember" type="nrg3b8:AbstractSchedulePropertyType">
             <annotation>
               <appinfo>
                 <taggedValue tag="relationType">aggregation</taggedValue>
@@ -1088,14 +1089,14 @@ version="3.0"
   </complexType>
   <complexType name="ScheduleComponentPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:ScheduleComponent"/>
+      <element ref="nrg3b8:ScheduleComponent"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- SCHEDULE LIBRARY -->
-  <element name="ScheduleLibrary" substitutionGroup="nrg3:AbstractLibrary" type="nrg3:ScheduleLibraryType">
+  <element name="ScheduleLibrary" substitutionGroup="nrg3b8:AbstractLibrary" type="nrg3b8:ScheduleLibraryType">
     <annotation>
       <appinfo>
         <taggedValue tag="topLevel">true</taggedValue>
@@ -1104,12 +1105,12 @@ version="3.0"
   </element>
   <complexType name="ScheduleLibraryType">
     <complexContent>
-      <extension base="nrg3:AbstractLibraryType">
+      <extension base="nrg3b8:AbstractLibraryType">
         <sequence>
-          <element minOccurs="0" maxOccurs="unbounded" name="libraryMember" type="nrg3:AbstractSchedulePropertyType">
+          <element minOccurs="0" maxOccurs="unbounded" name="libraryMember" type="nrg3b8:AbstractSchedulePropertyType">
             <annotation>
               <appinfo>
-                <taggedValue tag="relationType">composition</taggedValue>
+                <taggedValue tag="relationType">aggregatio</taggedValue>
               </appinfo>
             </annotation>
           </element>
@@ -1119,7 +1120,7 @@ version="3.0"
   </complexType>
   <complexType name="ScheduleLibraryPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:ScheduleLibrary"/>
+      <element ref="nrg3b8:ScheduleLibrary"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
@@ -1131,13 +1132,13 @@ version="3.0"
 
 
   <!-- ABSTRACT CITYOBJECT SPACE -->
-  <element abstract="true" name="AbstractCityObjectSpace" substitutionGroup="core:_CityObject" type="nrg3:AbstractCityObjectSpaceType"/>
+  <element abstract="true" name="AbstractCityObjectSpace" substitutionGroup="core:_CityObject" type="nrg3b8:AbstractCityObjectSpaceType"/>
   <complexType abstract="true" name="AbstractCityObjectSpaceType">
     <complexContent>
       <extension base="core:AbstractCityObjectType">
         <sequence>
-          <element maxOccurs="unbounded" minOccurs="0" name="area" type="nrg3:QualifiedAreaPropertyType"/>
-          <element maxOccurs="unbounded" minOccurs="0" name="volume" type="nrg3:QualifiedVolumePropertyType"/>
+          <element maxOccurs="unbounded" minOccurs="0" name="area" type="nrg3b8:QualifiedAreaPropertyType"/>
+          <element maxOccurs="unbounded" minOccurs="0" name="volume" type="nrg3b8:QualifiedVolumePropertyType"/>
           <element minOccurs="0" name="lod0MultiSurface" type="gml:MultiSurfacePropertyType">
             <annotation>
               <appinfo>
@@ -1172,14 +1173,14 @@ version="3.0"
   </complexType>
   <complexType name="AbstractCityObjectSpacePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:AbstractCityObjectSpace"/>
+      <element ref="nrg3b8:AbstractCityObjectSpace"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- ABSTRACT DEVICE -->
-  <element abstract="true" name="AbstractDevice" substitutionGroup="core:_CityObject" type="nrg3:AbstractDeviceType"/>
+  <element abstract="true" name="AbstractDevice" substitutionGroup="core:_CityObject" type="nrg3b8:AbstractDeviceType"/>
   <complexType abstract="true" name="AbstractDeviceType">
     <complexContent>
       <extension base="core:AbstractCityObjectType">
@@ -1195,7 +1196,7 @@ version="3.0"
           <element minOccurs="0" name="heatDissipationConvectiveFraction" type="gml:ScaleType"/>
           <element minOccurs="0" name="heatDissipationLatentFraction" type="gml:ScaleType"/>
           <element minOccurs="0" name="heatDissipationRadiantFraction" type="gml:ScaleType"/>
-          <element maxOccurs="unbounded" minOccurs="0" name="deviceOperation" type="nrg3:DeviceOperationPropertyType">
+          <element maxOccurs="unbounded" minOccurs="0" name="deviceOperation" type="nrg3b8:DeviceOperationPropertyType">
             <annotation>
               <appinfo>
                 <taggedValue tag="relationType">aggregation</taggedValue>
@@ -1208,14 +1209,14 @@ version="3.0"
   </complexType>
   <complexType name="AbstractDevicePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:AbstractDevice"/>
+      <element ref="nrg3b8:AbstractDevice"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- ABSTRACT LIBRARY -->
-  <element abstract="true" name="AbstractLibrary" substitutionGroup="core:_CityObject" type="nrg3:AbstractLibraryType"/>
+  <element abstract="true" name="AbstractLibrary" substitutionGroup="core:_CityObject" type="nrg3b8:AbstractLibraryType"/>
   <complexType abstract="true" name="AbstractLibraryType">
     <complexContent>
       <extension base="core:AbstractCityObjectType">
@@ -1227,14 +1228,14 @@ version="3.0"
   </complexType>
   <complexType name="AbstractLibraryPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:AbstractLibrary"/>
+      <element ref="nrg3b8:AbstractLibrary"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- ADE _CITYOBJECT -->
-  <element name="device" substitutionGroup="core:_GenericApplicationPropertyOfCityObject" type="nrg3:AbstractDevicePropertyType">
+  <element name="device" substitutionGroup="core:_GenericApplicationPropertyOfCityObject" type="nrg3b8:AbstractDevicePropertyType">
     <annotation>
       <appinfo>
         <taggedValue tag="relationType">aggregation</taggedValue>
@@ -1248,21 +1249,21 @@ version="3.0"
       </appinfo>
     </annotation>
   </element>
-  <element name="indicator" substitutionGroup="core:_GenericApplicationPropertyOfCityObject" type="nrg3:IndicatorPropertyType">
+  <element name="indicator" substitutionGroup="core:_GenericApplicationPropertyOfCityObject" type="nrg3b8:IndicatorPropertyType">
     <annotation>
       <appinfo>
         <taggedValue tag="relationType">composition</taggedValue>
       </appinfo>
     </annotation> 
   </element>
-  <element name="intervention" substitutionGroup="core:_GenericApplicationPropertyOfCityObject" type="nrg3:InterventionPropertyType">
+  <element name="intervention" substitutionGroup="core:_GenericApplicationPropertyOfCityObject" type="nrg3b8:InterventionPropertyType">
     <annotation>
       <appinfo>
         <taggedValue tag="relationType">composition</taggedValue>
       </appinfo>
     </annotation> 
   </element>
-  <element name="layeredConstruction" substitutionGroup="core:_GenericApplicationPropertyOfCityObject" type="nrg3:AbstractLayeredConstructionPropertyType">
+  <element name="layeredConstruction" substitutionGroup="core:_GenericApplicationPropertyOfCityObject" type="nrg3b8:AbstractLayeredConstructionPropertyType">
     <annotation>
       <appinfo>
         <taggedValue tag="maxOccurs">1</taggedValue>
@@ -1272,7 +1273,7 @@ version="3.0"
       </appinfo>
     </annotation>
   </element>
-  <element name="metadata" substitutionGroup="core:_GenericApplicationPropertyOfCityObject" type="nrg3:MetadataPropertyType">
+  <element name="metadata" substitutionGroup="core:_GenericApplicationPropertyOfCityObject" type="nrg3b8:MetadataPropertyType">
     <annotation>
       <appinfo>
         <taggedValue tag="maxOccurs">1</taggedValue>
@@ -1282,21 +1283,21 @@ version="3.0"
       </appinfo>
     </annotation>
   </element>
-  <element name="relatedTo" substitutionGroup="core:_GenericApplicationPropertyOfCityObject" type="nrg3:CityObjectRelationPropertyType">
+  <element name="relatedTo" substitutionGroup="core:_GenericApplicationPropertyOfCityObject" type="nrg3b8:CityObjectRelationPropertyType">
     <annotation>
       <appinfo>
         <taggedValue tag="relationType">composition</taggedValue>
       </appinfo>
     </annotation>
   </element>
-  <element name="resource" substitutionGroup="core:_GenericApplicationPropertyOfCityObject" type="nrg3:AbstractResourcePropertyType">
+  <element name="resource" substitutionGroup="core:_GenericApplicationPropertyOfCityObject" type="nrg3b8:AbstractResourcePropertyType">
     <annotation>
       <appinfo>
         <taggedValue tag="relationType">composition</taggedValue>
       </appinfo>
     </annotation> 
   </element>
-  <element name="sensorData" substitutionGroup="core:_GenericApplicationPropertyOfCityObject" type="nrg3:SensorDataPropertyType">
+  <element name="sensorData" substitutionGroup="core:_GenericApplicationPropertyOfCityObject" type="nrg3b8:SensorDataPropertyType">
     <annotation>
       <appinfo>
         <taggedValue tag="relationType">composition</taggedValue>
@@ -1310,7 +1311,7 @@ version="3.0"
       </appinfo>
     </annotation>
   </element>
-  <element name="utilityNetworkConnection" substitutionGroup="core:_GenericApplicationPropertyOfCityObject" type="nrg3:UtilityNetworkConnectionPropertyType">
+  <element name="utilityNetworkConnection" substitutionGroup="core:_GenericApplicationPropertyOfCityObject" type="nrg3b8:UtilityNetworkConnectionPropertyType">
     <annotation>
       <appinfo>
         <taggedValue tag="relationType">composition</taggedValue>
@@ -1346,7 +1347,7 @@ version="3.0"
 
 
   <!-- ENERGY PERFORMANCE CERTIFICATE -->
-  <element name="EnergyPerformanceCertificate" substitutionGroup="core:_CityObject" type="nrg3:EnergyPerformanceCertificateType"></element>
+  <element name="EnergyPerformanceCertificate" substitutionGroup="core:_CityObject" type="nrg3b8:EnergyPerformanceCertificateType"></element>
   <complexType name="EnergyPerformanceCertificateType">
     <complexContent>
       <extension base="core:AbstractCityObjectType">
@@ -1361,14 +1362,14 @@ version="3.0"
   </complexType>
   <complexType name="EnergyPerformanceCertificatePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:EnergyPerformanceCertificate"/>
+      <element ref="nrg3b8:EnergyPerformanceCertificate"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- OCCUPANTS -->
-  <element name="Occupants" substitutionGroup="core:_CityObject" type="nrg3:OccupantsType"></element>
+  <element name="Occupants" substitutionGroup="core:_CityObject" type="nrg3b8:OccupantsType"></element>
   <complexType name="OccupantsType">
     <complexContent>
       <extension base="core:AbstractCityObjectType">
@@ -1382,7 +1383,7 @@ version="3.0"
           <element minOccurs="0" name="heatDissipationConvectiveFraction" type="gml:ScaleType"/>
           <element minOccurs="0" name="heatDissipationLatentFraction" type="gml:ScaleType"/>
           <element minOccurs="0" name="heatDissipationRadiantFraction" type="gml:ScaleType"/>
-          <element minOccurs="0" name="occupancySchedule" type="nrg3:AbstractSchedulePropertyType">
+          <element minOccurs="0" name="occupancySchedule" type="nrg3b8:AbstractSchedulePropertyType">
             <annotation>
               <appinfo>
                 <taggedValue tag="relationType">aggregation</taggedValue>
@@ -1395,7 +1396,7 @@ version="3.0"
   </complexType>
   <complexType name="OccupantsPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:Occupants"/>
+      <element ref="nrg3b8:Occupants"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
@@ -1407,12 +1408,12 @@ version="3.0"
 
 
   <!-- ABSTRACT BUILDING SPACE -->
-  <element abstract="true" name="AbstractBuildingSpace" substitutionGroup="nrg3:AbstractCityObjectSpace" type="nrg3:AbstractBuildingSpaceType"/>
+  <element abstract="true" name="AbstractBuildingSpace" substitutionGroup="nrg3b8:AbstractCityObjectSpace" type="nrg3b8:AbstractBuildingSpaceType"/>
   <complexType abstract="true" name="AbstractBuildingSpaceType">
     <complexContent>
-      <extension base="nrg3:AbstractCityObjectSpaceType">
+      <extension base="nrg3b8:AbstractCityObjectSpaceType">
         <sequence>
-          <element minOccurs="0" maxOccurs="unbounded" name="occupiedBy" type="nrg3:OccupantsPropertyType">
+          <element minOccurs="0" maxOccurs="unbounded" name="occupiedBy" type="nrg3b8:OccupantsPropertyType">
             <annotation>
               <appinfo>
                 <taggedValue tag="relationType">aggregation</taggedValue>
@@ -1425,17 +1426,17 @@ version="3.0"
   </complexType>
   <complexType name="AbstractBuildingSpacePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:AbstractBuildingSpace"/>
+      <element ref="nrg3b8:AbstractBuildingSpace"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- BUILDING UNIT -->
-  <element name="BuildingUnit" substitutionGroup="nrg3:AbstractBuildingSpace" type="nrg3:BuildingUnitType"></element>
+  <element name="BuildingUnit" substitutionGroup="nrg3b8:AbstractBuildingSpace" type="nrg3b8:BuildingUnitType"></element>
   <complexType name="BuildingUnitType">
     <complexContent>
-      <extension base="nrg3:AbstractBuildingSpaceType">
+      <extension base="nrg3b8:AbstractBuildingSpaceType">
         <sequence>
           <element name="type" type="gml:CodeType"/>
           <element minOccurs="0" name="floorNumberFrom" type="double"/>
@@ -1450,7 +1451,7 @@ version="3.0"
               </appinfo>
             </annotation>
           </element>
-          <element maxOccurs="unbounded" minOccurs="0" name="energyPerformanceCertificate" type="nrg3:EnergyPerformanceCertificatePropertyType">
+          <element maxOccurs="unbounded" minOccurs="0" name="energyPerformanceCertificate" type="nrg3b8:EnergyPerformanceCertificatePropertyType">
             <annotation>
               <appinfo>
                 <taggedValue tag="relationType">composition</taggedValue>
@@ -1463,16 +1464,16 @@ version="3.0"
   </complexType>
   <complexType name="BuildingUnitPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:BuildingUnit"/>
+      <element ref="nrg3b8:BuildingUnit"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- ADE _ABSTRACT BUILDING -->
-  <element name="bdgHeight" substitutionGroup="bldg:_GenericApplicationPropertyOfAbstractBuilding" type="nrg3:QualifiedHeightPropertyType"></element>
-  <element name="bdgArea" substitutionGroup="bldg:_GenericApplicationPropertyOfAbstractBuilding" type="nrg3:QualifiedAreaPropertyType"></element>
-  <element name="bdgVolume" substitutionGroup="bldg:_GenericApplicationPropertyOfAbstractBuilding" type="nrg3:QualifiedVolumePropertyType"></element>
+  <element name="bdgHeight" substitutionGroup="bldg:_GenericApplicationPropertyOfAbstractBuilding" type="nrg3b8:QualifiedHeightPropertyType"></element>
+  <element name="bdgArea" substitutionGroup="bldg:_GenericApplicationPropertyOfAbstractBuilding" type="nrg3b8:QualifiedAreaPropertyType"></element>
+  <element name="bdgVolume" substitutionGroup="bldg:_GenericApplicationPropertyOfAbstractBuilding" type="nrg3b8:QualifiedVolumePropertyType"></element>
   <element name="bdgOwnerName" substitutionGroup="bldg:_GenericApplicationPropertyOfAbstractBuilding" type="string">
     <annotation>
       <appinfo>
@@ -1494,14 +1495,14 @@ version="3.0"
       </appinfo>
     </annotation>
   </element>
-  <element name="bdgAtticThermalStatus" substitutionGroup="bldg:_GenericApplicationPropertyOfAbstractBuilding" type="nrg3:ThermalStatusValueType">
+  <element name="bdgAtticThermalStatus" substitutionGroup="bldg:_GenericApplicationPropertyOfAbstractBuilding" type="nrg3b8:ThermalStatusValueType">
     <annotation>
       <appinfo>
         <taggedValue tag="maxOccurs">1</taggedValue>
       </appinfo>
     </annotation>
   </element>
-  <element name="bdgBasementThermalStatus" substitutionGroup="bldg:_GenericApplicationPropertyOfAbstractBuilding" type="nrg3:ThermalStatusValueType">
+  <element name="bdgBasementThermalStatus" substitutionGroup="bldg:_GenericApplicationPropertyOfAbstractBuilding" type="nrg3b8:ThermalStatusValueType">
     <annotation>
       <appinfo>
         <taggedValue tag="maxOccurs">1</taggedValue>
@@ -1529,21 +1530,21 @@ version="3.0"
       </appinfo>
     </annotation>
   </element>
-  <element name="buildingUnit" substitutionGroup="bldg:_GenericApplicationPropertyOfAbstractBuilding" type="nrg3:BuildingUnitPropertyType">
+  <element name="buildingUnit" substitutionGroup="bldg:_GenericApplicationPropertyOfAbstractBuilding" type="nrg3b8:BuildingUnitPropertyType">
     <annotation>
       <appinfo>
         <taggedValue tag="relationType">composition</taggedValue>
       </appinfo>
     </annotation>  
   </element>
-  <element name="zone" substitutionGroup="bldg:_GenericApplicationPropertyOfAbstractBuilding" type="nrg3:ZonePropertyType">
+  <element name="zone" substitutionGroup="bldg:_GenericApplicationPropertyOfAbstractBuilding" type="nrg3b8:ZonePropertyType">
     <annotation>
       <appinfo>
         <taggedValue tag="relationType">composition</taggedValue>
       </appinfo>
     </annotation> 
   </element>
-  <element name="energyPerformanceCertificate" substitutionGroup="bldg:_GenericApplicationPropertyOfAbstractBuilding" type="nrg3:EnergyPerformanceCertificatePropertyType">
+  <element name="energyPerformanceCertificate" substitutionGroup="bldg:_GenericApplicationPropertyOfAbstractBuilding" type="nrg3b8:EnergyPerformanceCertificatePropertyType">
     <annotation>
       <appinfo>
         <taggedValue tag="relationType">composition</taggedValue>
@@ -1558,10 +1559,10 @@ version="3.0"
 
 
   <!-- ABSTRACT ZONE -->
-  <element abstract="true" name="AbstractZone" substitutionGroup="nrg3:AbstractBuildingSpace" type="nrg3:AbstractZoneType"></element>
+  <element abstract="true" name="AbstractZone" substitutionGroup="nrg3b8:AbstractBuildingSpace" type="nrg3b8:AbstractZoneType"></element>
   <complexType abstract="true" name="AbstractZoneType">
     <complexContent>
-      <extension base="nrg3:AbstractBuildingSpaceType">
+      <extension base="nrg3b8:AbstractBuildingSpaceType">
         <sequence>
           <element name="type" type="gml:CodeType"/>
           <element minOccurs="0" name="isCooled" type="boolean"></element>
@@ -1576,35 +1577,35 @@ version="3.0"
           <element minOccurs="0" name="numberOfBuildingUnits" type="integer"/>
           <element default="false" name="coincidesWithLod2Hull" type="boolean"/>
           <element default="false" name="coincidesWithLod3Hull" type="boolean"/>
-          <element maxOccurs="unbounded" minOccurs="0" name="buildingUnit" type="nrg3:BuildingUnitPropertyType">
+          <element maxOccurs="unbounded" minOccurs="0" name="buildingUnit" type="nrg3b8:BuildingUnitPropertyType">
             <annotation>
               <appinfo>
                 <taggedValue tag="relationType">association</taggedValue>
               </appinfo>
             </annotation>
           </element> 
-          <element minOccurs="0" name="heatingSchedule" type="nrg3:AbstractSchedulePropertyType">
+          <element minOccurs="0" name="heatingSchedule" type="nrg3b8:AbstractSchedulePropertyType">
             <annotation>
               <appinfo>
                 <taggedValue tag="relationType">aggregation</taggedValue>
               </appinfo>
             </annotation>
           </element> 
-          <element minOccurs="0" name="coolingSchedule" type="nrg3:AbstractSchedulePropertyType">
+          <element minOccurs="0" name="coolingSchedule" type="nrg3b8:AbstractSchedulePropertyType">
             <annotation>
               <appinfo>
                 <taggedValue tag="relationType">aggregation</taggedValue>
               </appinfo>
             </annotation>
           </element> 
-          <element minOccurs="0" name="mechanicalVentilationSchedule" type="nrg3:AbstractSchedulePropertyType">
+          <element minOccurs="0" name="mechanicalVentilationSchedule" type="nrg3b8:AbstractSchedulePropertyType">
             <annotation>
               <appinfo>
                 <taggedValue tag="relationType">aggregation</taggedValue>
               </appinfo>
             </annotation>
           </element> 
-          <element maxOccurs="unbounded" minOccurs="0" name="zoneBoundary" type="nrg3:AbstractZoneBoundarySurfacePropertyType">
+          <element maxOccurs="unbounded" minOccurs="0" name="zoneBoundary" type="nrg3b8:AbstractZoneBoundarySurfacePropertyType">
             <annotation>
               <appinfo>
                 <taggedValue tag="relationType">composition</taggedValue>
@@ -1617,19 +1618,19 @@ version="3.0"
   </complexType>
   <complexType name="AbstractZonePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:AbstractZone"/>
+      <element ref="nrg3b8:AbstractZone"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- ZONE -->
-  <element name="Zone" substitutionGroup="nrg3:AbstractZone" type="nrg3:ZoneType"/>
+  <element name="Zone" substitutionGroup="nrg3b8:AbstractZone" type="nrg3b8:ZoneType"/>
   <complexType name="ZoneType">
     <complexContent>
-      <extension base="nrg3:AbstractZoneType">
+      <extension base="nrg3b8:AbstractZoneType">
         <sequence>
-          <element maxOccurs="unbounded" minOccurs="0" name="zonePart" type="nrg3:ZonePartPropertyType">
+          <element maxOccurs="unbounded" minOccurs="0" name="zonePart" type="nrg3b8:ZonePartPropertyType">
             <annotation>
               <appinfo>
                 <taggedValue tag="relationType">composition</taggedValue>
@@ -1642,36 +1643,36 @@ version="3.0"
   </complexType>
   <complexType name="ZonePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:Zone"/>
+      <element ref="nrg3b8:Zone"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- ZONE PART -->
-  <element name="ZonePart" substitutionGroup="nrg3:AbstractZone" type="nrg3:ZonePartType"/>
+  <element name="ZonePart" substitutionGroup="nrg3b8:AbstractZone" type="nrg3b8:ZonePartType"/>
   <complexType name="ZonePartType">
     <complexContent>
-      <extension base="nrg3:AbstractZoneType">
+      <extension base="nrg3b8:AbstractZoneType">
         <sequence/>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="ZonePartPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:ZonePart"/>
+      <element ref="nrg3b8:ZonePart"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- ABSTRACT ZONE BOUNDARY SURFACE -->
-  <element abstract="true" name="AbstractZoneBoundarySurface" substitutionGroup="bldg:_BoundarySurface" type="nrg3:AbstractZoneBoundarySurfaceType"/>
+  <element abstract="true" name="AbstractZoneBoundarySurface" substitutionGroup="bldg:_BoundarySurface" type="nrg3b8:AbstractZoneBoundarySurfaceType"/>
   <complexType abstract="true" name="AbstractZoneBoundarySurfaceType">
     <complexContent>
       <extension base="bldg:AbstractBoundarySurfaceType">
         <sequence>
-          <element maxOccurs="unbounded" minOccurs="0" name="zoneOpening" type="nrg3:AbstractZoneOpeningPropertyType">
+          <element maxOccurs="unbounded" minOccurs="0" name="zoneOpening" type="nrg3b8:AbstractZoneOpeningPropertyType">
             <annotation>
               <appinfo>
                 <taggedValue tag="relationType">composition</taggedValue>
@@ -1684,14 +1685,14 @@ version="3.0"
   </complexType>
   <complexType name="AbstractZoneBoundarySurfacePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:AbstractZoneBoundarySurface"/>
+      <element ref="nrg3b8:AbstractZoneBoundarySurface"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- ABSTRACT ZONE OPENING -->
-  <element abstract="true" name="AbstractZoneOpening" substitutionGroup="bldg:_Opening" type="nrg3:AbstractZoneOpeningType"/>
+  <element abstract="true" name="AbstractZoneOpening" substitutionGroup="bldg:_Opening" type="nrg3b8:AbstractZoneOpeningType"/>
   <complexType abstract="true" name="AbstractZoneOpeningType">
     <complexContent>
       <extension base="bldg:AbstractOpeningType">
@@ -1701,211 +1702,211 @@ version="3.0"
   </complexType>
   <complexType name="AbstractZoneOpeningPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:AbstractZoneOpening"/>
+      <element ref="nrg3b8:AbstractZoneOpening"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- ZONE ATTIC FLOOR SURFACE -->
-  <element name="ZoneAtticFloorSurface" substitutionGroup="nrg3:AbstractZoneBoundarySurface" type="nrg3:ZoneAtticFloorSurfaceType"/>
+  <element name="ZoneAtticFloorSurface" substitutionGroup="nrg3b8:AbstractZoneBoundarySurface" type="nrg3b8:ZoneAtticFloorSurfaceType"/>
   <complexType name="ZoneAtticFloorSurfaceType">
     <complexContent>
-      <extension base="nrg3:AbstractZoneBoundarySurfaceType">
+      <extension base="nrg3b8:AbstractZoneBoundarySurfaceType">
         <sequence/>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="ZoneAtticFloorSurfacePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:ZoneAtticFloorSurface"/>
+      <element ref="nrg3b8:ZoneAtticFloorSurface"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- ZONE ATTIC BASEMENT CEILING SURFACE -->
-  <element name="ZoneBasementCeilingSurface" substitutionGroup="nrg3:AbstractZoneBoundarySurface" type="nrg3:ZoneBasementCeilingSurfaceType"/>
+  <element name="ZoneBasementCeilingSurface" substitutionGroup="nrg3b8:AbstractZoneBoundarySurface" type="nrg3b8:ZoneBasementCeilingSurfaceType"/>
   <complexType name="ZoneBasementCeilingSurfaceType">
     <complexContent>
-      <extension base="nrg3:AbstractZoneBoundarySurfaceType">
+      <extension base="nrg3b8:AbstractZoneBoundarySurfaceType">
         <sequence/>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="ZoneBasementCeilingSurfacePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:ZoneBasementCeilingSurface"/>
+      <element ref="nrg3b8:ZoneBasementCeilingSurface"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- ZONE CLOSURE SURFACE -->
-  <element name="ZoneClosureSurface" substitutionGroup="nrg3:AbstractZoneBoundarySurface" type="nrg3:ZoneClosureSurfaceType"/>
+  <element name="ZoneClosureSurface" substitutionGroup="nrg3b8:AbstractZoneBoundarySurface" type="nrg3b8:ZoneClosureSurfaceType"/>
   <complexType name="ZoneClosureSurfaceType">
     <complexContent>
-      <extension base="nrg3:AbstractZoneBoundarySurfaceType">
+      <extension base="nrg3b8:AbstractZoneBoundarySurfaceType">
         <sequence/>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="ZoneClosureSurfacePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:ZoneClosureSurface"/>
+      <element ref="nrg3b8:ZoneClosureSurface"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- ZONE EXTERIOR WALL SURFACE -->
-  <element name="ZoneWallSurface" substitutionGroup="nrg3:AbstractZoneBoundarySurface" type="nrg3:ZoneWallSurfaceType"/>
+  <element name="ZoneWallSurface" substitutionGroup="nrg3b8:AbstractZoneBoundarySurface" type="nrg3b8:ZoneWallSurfaceType"/>
   <complexType name="ZoneWallSurfaceType">
     <complexContent>
-      <extension base="nrg3:AbstractZoneBoundarySurfaceType">
+      <extension base="nrg3b8:AbstractZoneBoundarySurfaceType">
         <sequence/>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="ZoneWallSurfacePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:ZoneWallSurface"/>
+      <element ref="nrg3b8:ZoneWallSurface"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- ZONE GROUND SURFACE -->
-  <element name="ZoneGroundSurface" substitutionGroup="nrg3:AbstractZoneBoundarySurface" type="nrg3:ZoneGroundSurfaceType"/>
+  <element name="ZoneGroundSurface" substitutionGroup="nrg3b8:AbstractZoneBoundarySurface" type="nrg3b8:ZoneGroundSurfaceType"/>
   <complexType name="ZoneGroundSurfaceType">
     <complexContent>
-      <extension base="nrg3:AbstractZoneBoundarySurfaceType">
+      <extension base="nrg3b8:AbstractZoneBoundarySurfaceType">
         <sequence/>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="ZoneGroundSurfacePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:ZoneGroundSurface"/>
+      <element ref="nrg3b8:ZoneGroundSurface"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- ZONE INTERMEDIATE FLOOR SURFACE -->
-  <element name="ZoneIntermediateFloorSurface" substitutionGroup="nrg3:AbstractZoneBoundarySurface" type="nrg3:ZoneIntermediateFloorSurfaceType"/>
+  <element name="ZoneIntermediateFloorSurface" substitutionGroup="nrg3b8:AbstractZoneBoundarySurface" type="nrg3b8:ZoneIntermediateFloorSurfaceType"/>
   <complexType name="ZoneIntermediateFloorSurfaceType">
     <complexContent>
-      <extension base="nrg3:AbstractZoneBoundarySurfaceType">
+      <extension base="nrg3b8:AbstractZoneBoundarySurfaceType">
         <sequence/>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="ZoneIntermediateFloorSurfacePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:ZoneIntermediateFloorSurface"/>
+      <element ref="nrg3b8:ZoneIntermediateFloorSurface"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- ZONE OUTER CEILING SURFACE -->
-  <element name="ZoneOuterCeilingSurface" substitutionGroup="nrg3:AbstractZoneBoundarySurface" type="nrg3:ZoneOuterCeilingSurfaceType"/>
+  <element name="ZoneOuterCeilingSurface" substitutionGroup="nrg3b8:AbstractZoneBoundarySurface" type="nrg3b8:ZoneOuterCeilingSurfaceType"/>
   <complexType name="ZoneOuterCeilingSurfaceType">
     <complexContent>
-      <extension base="nrg3:AbstractZoneBoundarySurfaceType">
+      <extension base="nrg3b8:AbstractZoneBoundarySurfaceType">
         <sequence/>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="ZoneOuterCeilingSurfacePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:ZoneOuterCeilingSurface"/>
+      <element ref="nrg3b8:ZoneOuterCeilingSurface"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- ZONE OUTER FLOOR SURFACE -->
-  <element name="ZoneOuterFloorSurface" substitutionGroup="nrg3:AbstractZoneBoundarySurface" type="nrg3:ZoneOuterFloorSurfaceType"/>
+  <element name="ZoneOuterFloorSurface" substitutionGroup="nrg3b8:AbstractZoneBoundarySurface" type="nrg3b8:ZoneOuterFloorSurfaceType"/>
   <complexType name="ZoneOuterFloorSurfaceType">
     <complexContent>
-      <extension base="nrg3:AbstractZoneBoundarySurfaceType">
+      <extension base="nrg3b8:AbstractZoneBoundarySurfaceType">
         <sequence/>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="ZoneOuterFloorSurfacePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:ZoneOuterFloorSurface"/>
+      <element ref="nrg3b8:ZoneOuterFloorSurface"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- ZONE ROOF SURFACE -->
-  <element name="ZoneRoofSurface" substitutionGroup="nrg3:AbstractZoneBoundarySurface" type="nrg3:ZoneRoofSurfaceType"/>
+  <element name="ZoneRoofSurface" substitutionGroup="nrg3b8:AbstractZoneBoundarySurface" type="nrg3b8:ZoneRoofSurfaceType"/>
   <complexType name="ZoneRoofSurfaceType">
     <complexContent>
-      <extension base="nrg3:AbstractZoneBoundarySurfaceType">
+      <extension base="nrg3b8:AbstractZoneBoundarySurfaceType">
         <sequence/>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="ZoneRoofSurfacePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:ZoneRoofSurface"/>
+      <element ref="nrg3b8:ZoneRoofSurface"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- ZONE UNDERGROUND WALL SURFACE -->
-  <element name="ZoneUndergroundWallSurface" substitutionGroup="nrg3:AbstractZoneBoundarySurface" type="nrg3:ZoneUndergroundWallSurfaceType"/>
+  <element name="ZoneUndergroundWallSurface" substitutionGroup="nrg3b8:AbstractZoneBoundarySurface" type="nrg3b8:ZoneUndergroundWallSurfaceType"/>
   <complexType name="ZoneUndergroundWallSurfaceType">
     <complexContent>
-      <extension base="nrg3:AbstractZoneBoundarySurfaceType">
+      <extension base="nrg3b8:AbstractZoneBoundarySurfaceType">
         <sequence/>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="ZoneUndergroundWallSurfacePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:ZoneUndergroundWallSurface"/>
+      <element ref="nrg3b8:ZoneUndergroundWallSurface"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- ZONE DOOR -->
-  <element name="ZoneDoor" substitutionGroup="nrg3:AbstractZoneOpening" type="nrg3:ZoneDoorType"/>
+  <element name="ZoneDoor" substitutionGroup="nrg3b8:AbstractZoneOpening" type="nrg3b8:ZoneDoorType"/>
   <complexType name="ZoneDoorType">
     <complexContent>
-      <extension base="nrg3:AbstractZoneOpeningType">
+      <extension base="nrg3b8:AbstractZoneOpeningType">
         <sequence/>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="ZoneDoorPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:ZoneDoor"/>
+      <element ref="nrg3b8:ZoneDoor"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- ZONE WINDOW -->
-  <element name="ZoneWindow" substitutionGroup="nrg3:AbstractZoneOpening" type="nrg3:ZoneWindowType"/>
+  <element name="ZoneWindow" substitutionGroup="nrg3b8:AbstractZoneOpening" type="nrg3b8:ZoneWindowType"/>
   <complexType name="ZoneWindowType">
     <complexContent>
-      <extension base="nrg3:AbstractZoneOpeningType">
+      <extension base="nrg3b8:AbstractZoneOpeningType">
         <sequence/>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="ZoneWindowPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:ZoneWindow"/>
+      <element ref="nrg3b8:ZoneWindow"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
@@ -2028,10 +2029,10 @@ version="3.0"
 
 
   <!-- CONSTRUCTION MATERIAL -->
-  <element name="ConstructionMaterial" substitutionGroup="nrg3:AbstractResource" type="nrg3:ConstructionMaterialType"></element>
+  <element name="ConstructionMaterial" substitutionGroup="nrg3b8:AbstractResource" type="nrg3b8:ConstructionMaterialType"></element>
   <complexType name="ConstructionMaterialType">
     <complexContent>
-      <extension base="nrg3:AbstractResourceType">
+      <extension base="nrg3b8:AbstractResourceType">
         <sequence>
           <element name="type" type="gml:CodeType"></element>
           <element name="endUse" type="gml:CodeType"></element>
@@ -2041,17 +2042,17 @@ version="3.0"
   </complexType>
   <complexType name="ConstructionMaterialPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:ConstructionMaterial"/>
+      <element ref="nrg3b8:ConstructionMaterial"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- ENERGY -->
-  <element name="Energy" substitutionGroup="nrg3:AbstractResource" type="nrg3:EnergyType"></element>
+  <element name="Energy" substitutionGroup="nrg3b8:AbstractResource" type="nrg3b8:EnergyType"></element>
   <complexType name="EnergyType">
     <complexContent>
-      <extension base="nrg3:AbstractResourceType">
+      <extension base="nrg3b8:AbstractResourceType">
         <sequence>
           <element name="type" type="gml:CodeType"></element>
           <element name="endUse" type="gml:CodeType"></element>
@@ -2067,17 +2068,17 @@ version="3.0"
   </complexType>
   <complexType name="EnergyPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:Energy"/>
+      <element ref="nrg3b8:Energy"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- FOOD -->
-  <element name="Food" substitutionGroup="nrg3:AbstractResource" type="nrg3:FoodType"></element>
+  <element name="Food" substitutionGroup="nrg3b8:AbstractResource" type="nrg3b8:FoodType"></element>
   <complexType name="FoodType">
     <complexContent>
-      <extension base="nrg3:AbstractResourceType">
+      <extension base="nrg3b8:AbstractResourceType">
         <sequence>
           <element name="type" type="gml:CodeType"></element>
           <element name="endUse" type="gml:CodeType"></element>
@@ -2087,17 +2088,17 @@ version="3.0"
   </complexType>
   <complexType name="FoodPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:Food"/>
+      <element ref="nrg3b8:Food"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- OTHER RESOURCE -->
-  <element name="OtherResource" substitutionGroup="nrg3:AbstractResource" type="nrg3:OtherResourceType"></element>
+  <element name="OtherResource" substitutionGroup="nrg3b8:AbstractResource" type="nrg3b8:OtherResourceType"></element>
   <complexType name="OtherResourceType">
     <complexContent>
-      <extension base="nrg3:AbstractResourceType">
+      <extension base="nrg3b8:AbstractResourceType">
         <sequence>
           <element name="type" type="gml:CodeType"></element>
           <element name="endUse" type="gml:CodeType"></element>
@@ -2107,17 +2108,17 @@ version="3.0"
   </complexType>
   <complexType name="OtherResourcePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:OtherResource"/>
+      <element ref="nrg3b8:OtherResource"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- URBAN SPACE -->
-  <element name="UrbanSpace" substitutionGroup="nrg3:AbstractResource" type="nrg3:UrbanSpaceType"></element>
+  <element name="UrbanSpace" substitutionGroup="nrg3b8:AbstractResource" type="nrg3b8:UrbanSpaceType"></element>
   <complexType name="UrbanSpaceType">
     <complexContent>
-      <extension base="nrg3:AbstractResourceType">
+      <extension base="nrg3b8:AbstractResourceType">
         <sequence>
           <element name="type" type="gml:CodeType"></element>
           <element name="endUse" type="gml:CodeType"></element>
@@ -2127,17 +2128,17 @@ version="3.0"
   </complexType>
   <complexType name="UrbanSpacePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:UrbanSpace"/>
+      <element ref="nrg3b8:UrbanSpace"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- WASTE -->
-  <element name="Waste" substitutionGroup="nrg3:AbstractResource" type="nrg3:WasteType"></element>
+  <element name="Waste" substitutionGroup="nrg3b8:AbstractResource" type="nrg3b8:WasteType"></element>
   <complexType name="WasteType">
     <complexContent>
-      <extension base="nrg3:AbstractResourceType">
+      <extension base="nrg3b8:AbstractResourceType">
         <sequence>
           <element name="type" type="gml:CodeType"></element>
           <element name="endUse" type="gml:CodeType"></element>
@@ -2149,17 +2150,17 @@ version="3.0"
   </complexType>
   <complexType name="WastePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:Waste"/>
+      <element ref="nrg3b8:Waste"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- WATER -->
-  <element name="Water" substitutionGroup="nrg3:AbstractResource" type="nrg3:WaterType"></element>
+  <element name="Water" substitutionGroup="nrg3b8:AbstractResource" type="nrg3b8:WaterType"></element>
   <complexType name="WaterType">
     <complexContent>
-      <extension base="nrg3:AbstractResourceType">
+      <extension base="nrg3b8:AbstractResourceType">
         <sequence>
           <element name="type" type="gml:CodeType"></element>
           <element name="endUse" type="gml:CodeType"></element>
@@ -2169,7 +2170,7 @@ version="3.0"
   </complexType>
   <complexType name="WaterPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:Water"/>
+      <element ref="nrg3b8:Water"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
@@ -2181,10 +2182,10 @@ version="3.0"
 
 
   <!-- ABSTRACT SOLAR COLLECTOR -->
-  <element abstract="true" name="AbstractSolarCollector" substitutionGroup="nrg3:AbstractDevice" type="nrg3:AbstractSolarCollectorType"></element>
+  <element abstract="true" name="AbstractSolarCollector" substitutionGroup="nrg3b8:AbstractDevice" type="nrg3b8:AbstractSolarCollectorType"></element>
   <complexType abstract="true" name="AbstractSolarCollectorType">
     <complexContent>
-      <extension base="nrg3:AbstractDeviceType">
+      <extension base="nrg3b8:AbstractDeviceType">
         <sequence>
           <element minOccurs="0" name="moduleArea" type="gml:AreaType"/>
           <element minOccurs="0" name="apertureArea" type="gml:AreaType"/>
@@ -2210,36 +2211,36 @@ version="3.0"
   </complexType>
   <complexType name="AbstractSolarCollectorPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:AbstractSolarCollector"/>
+      <element ref="nrg3b8:AbstractSolarCollector"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- BOILER -->
-  <element name="Boiler" substitutionGroup="nrg3:AbstractDevice" type="nrg3:BoilerType"></element>
+  <element name="Boiler" substitutionGroup="nrg3b8:AbstractDevice" type="nrg3b8:BoilerType"></element>
   <complexType name="BoilerType">
     <complexContent>
-      <extension base="nrg3:AbstractDeviceType">
+      <extension base="nrg3b8:AbstractDeviceType">
         <sequence>
-          <element name="hasCondensation" type="boolean"></element>
+          <element minOccurs="0" name="hasCondensation" type="boolean"></element>
         </sequence>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="BoilerPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:Boiler"/>
+      <element ref="nrg3b8:Boiler"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- EV CHARGING STATION -->
-  <element name="EVChargingStation" substitutionGroup="nrg3:AbstractDevice" type="nrg3:EVChargingStationType"/>
+  <element name="EVChargingStation" substitutionGroup="nrg3b8:AbstractDevice" type="nrg3b8:EVChargingStationType"/>
   <complexType name="EVChargingStationType">
     <complexContent>
-      <extension base="nrg3:AbstractDeviceType">
+      <extension base="nrg3b8:AbstractDeviceType">
         <sequence>
           <element name="type" type="gml:CodeType"/>
           <element minOccurs="0" name="chargingSpeedLevel" type="gml:CodeType"/>
@@ -2252,68 +2253,68 @@ version="3.0"
   </complexType>
   <complexType name="EVChargingStationPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:EVChargingStation"/>
+      <element ref="nrg3b8:EVChargingStation"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- GENERIC DEVICE -->
-  <element name="GenericDevice" substitutionGroup="nrg3:AbstractDevice" type="nrg3:GenericDeviceType"/>
+  <element name="GenericDevice" substitutionGroup="nrg3b8:AbstractDevice" type="nrg3b8:GenericDeviceType"/>
   <complexType name="GenericDeviceType">
     <complexContent>
-      <extension base="nrg3:AbstractDeviceType">
+      <extension base="nrg3b8:AbstractDeviceType">
         <sequence/>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="GenericDevicePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:GenericDevice"/>
+      <element ref="nrg3b8:GenericDevice"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- GENERIC ELECTRICAL DEVICE -->
-  <element name="GenericElectricalDevice" substitutionGroup="nrg3:AbstractDevice" type="nrg3:GenericElectricalDeviceType"/>
+  <element name="GenericElectricalDevice" substitutionGroup="nrg3b8:AbstractDevice" type="nrg3b8:GenericElectricalDeviceType"/>
   <complexType name="GenericElectricalDeviceType">
     <complexContent>
-      <extension base="nrg3:AbstractDeviceType">
+      <extension base="nrg3b8:AbstractDeviceType">
         <sequence/>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="GenericElectricalDevicePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:GenericElectricalDevice"/>
+      <element ref="nrg3b8:GenericElectricalDevice"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- GENERIC SOLAR COLLECTOR -->
-  <element name="GenericSolarCollector" substitutionGroup="nrg3:AbstractSolarCollector" type="nrg3:GenericSolarCollectorType"/>
+  <element name="GenericSolarCollector" substitutionGroup="nrg3b8:AbstractSolarCollector" type="nrg3b8:GenericSolarCollectorType"/>
   <complexType name="GenericSolarCollectorType">
     <complexContent>
-      <extension base="nrg3:AbstractSolarCollectorType">
+      <extension base="nrg3b8:AbstractSolarCollectorType">
         <sequence/>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="GenericSolarCollectorPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:GenericSolarCollector"/>
+      <element ref="nrg3b8:GenericSolarCollector"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- HEAT PUMP -->
-  <element name="HeatPump" substitutionGroup="nrg3:AbstractDevice" type="nrg3:HeatPumpType"/>
+  <element name="HeatPump" substitutionGroup="nrg3b8:AbstractDevice" type="nrg3b8:HeatPumpType"/>
   <complexType name="HeatPumpType">
     <complexContent>
-      <extension base="nrg3:AbstractDeviceType">
+      <extension base="nrg3b8:AbstractDeviceType">
         <sequence>
           <element name="heatSource" type="gml:CodeType"/>
           <element minOccurs="0" name="copSourceTemperature" type="gml:MeasureType"></element>
@@ -2324,56 +2325,56 @@ version="3.0"
   </complexType>
   <complexType name="HeatPumpPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:HeatPump"/>
+      <element ref="nrg3b8:HeatPump"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- LIGHTING DEVICE -->
-  <element name="LightingDevice" substitutionGroup="nrg3:AbstractDevice" type="nrg3:LightingDeviceType"/>
+  <element name="LightingDevice" substitutionGroup="nrg3b8:AbstractDevice" type="nrg3b8:LightingDeviceType"/>
   <complexType name="LightingDeviceType">
     <complexContent>
-      <extension base="nrg3:AbstractDeviceType">
+      <extension base="nrg3b8:AbstractDeviceType">
         <sequence/>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="LightingDevicePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:LightingDevice"/>
+      <element ref="nrg3b8:LightingDevice"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- MOVABLE SHADING DEVICE -->
-  <element name="MovableShadingDevice" substitutionGroup="nrg3:AbstractDevice" type="nrg3:MovableShadingDeviceType"/>
+  <element name="MovableShadingDevice" substitutionGroup="nrg3b8:AbstractDevice" type="nrg3b8:MovableShadingDeviceType"/>
   <complexType name="MovableShadingDeviceType">
     <complexContent>
-      <extension base="nrg3:AbstractDeviceType">
+      <extension base="nrg3b8:AbstractDeviceType">
         <sequence>
           <element name="type" type="gml:CodeType"/>
-          <element name="installationSide" type="nrg3:SurfaceSideType"/>
+          <element name="installationSide" type="nrg3b8:SurfaceSideType"/>
           <element minOccurs="0" name="maximumCoverRatio" type="gml:ScaleType"/>
-          <element minOccurs="0" name="transmittance" type="nrg3:TransmittancePropertyType"/>
+          <element minOccurs="0" name="transmittance" type="nrg3b8:TransmittancePropertyType"/>
         </sequence>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="MovableShadingDevicePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:MovableShadingDevice"/>
+      <element ref="nrg3b8:MovableShadingDevice"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- PHOTOVOLTAIC COLLECTOR -->
-  <element name="PhotovoltaicCollector" substitutionGroup="nrg3:AbstractSolarCollector" type="nrg3:PhotovoltaicCollectorType"/>
+  <element name="PhotovoltaicCollector" substitutionGroup="nrg3b8:AbstractSolarCollector" type="nrg3b8:PhotovoltaicCollectorType"/>
   <complexType name="PhotovoltaicCollectorType">
     <complexContent>
-      <extension base="nrg3:AbstractSolarCollectorType">
+      <extension base="nrg3b8:AbstractSolarCollectorType">
         <sequence>
           <element name="cellType" type="gml:CodeType"/>
         </sequence>
@@ -2382,17 +2383,17 @@ version="3.0"
   </complexType>
   <complexType name="PhotovoltaicCollectorPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:PhotovoltaicCollector"/>
+      <element ref="nrg3b8:PhotovoltaicCollector"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- PHOTOVOLTAIC THERMAL COLLECTOR -->
-  <element name="PhotovoltaicThermalCollector" substitutionGroup="nrg3:AbstractSolarCollector" type="nrg3:PhotovoltaicThermalCollectorType"></element>
+  <element name="PhotovoltaicThermalCollector" substitutionGroup="nrg3b8:AbstractSolarCollector" type="nrg3b8:PhotovoltaicThermalCollectorType"></element>
   <complexType name="PhotovoltaicThermalCollectorType">
     <complexContent>
-      <extension base="nrg3:AbstractSolarCollectorType">
+      <extension base="nrg3b8:AbstractSolarCollectorType">
         <sequence>
           <element name="type" type="gml:CodeType"/>
           <element name="cellType" type="gml:CodeType"/>
@@ -2405,17 +2406,17 @@ version="3.0"
   </complexType>
   <complexType name="PhotovoltaicThermalCollectorPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:PhotovoltaicThermalCollector"/>
+      <element ref="nrg3b8:PhotovoltaicThermalCollector"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- SOLAR THERMAL COLLECTOR -->
-  <element name="SolarThermalCollector" substitutionGroup="nrg3:AbstractSolarCollector" type="nrg3:SolarThermalCollectorType"></element>
+  <element name="SolarThermalCollector" substitutionGroup="nrg3b8:AbstractSolarCollector" type="nrg3b8:SolarThermalCollectorType"></element>
   <complexType name="SolarThermalCollectorType">
     <complexContent>
-      <extension base="nrg3:AbstractSolarCollectorType">
+      <extension base="nrg3b8:AbstractSolarCollectorType">
         <sequence>
           <element name="type" type="gml:CodeType"/>
           <element minOccurs="0" name="opticalEfficiency" type="gml:ScaleType"/>
@@ -2427,7 +2428,7 @@ version="3.0"
   </complexType>
   <complexType name="SolarThermalCollectorPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:SolarThermalCollector"/>
+      <element ref="nrg3b8:SolarThermalCollector"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
@@ -2439,10 +2440,10 @@ version="3.0"
 
 
   <!-- ELECTRICAL STORAGE DEVICE -->
-  <element name="ElectricalStorageDevice" substitutionGroup="nrg3:AbstractDevice" type="nrg3:ElectricalStorageDeviceType"/>
+  <element name="ElectricalStorageDevice" substitutionGroup="nrg3b8:AbstractDevice" type="nrg3b8:ElectricalStorageDeviceType"/>
   <complexType name="ElectricalStorageDeviceType">
     <complexContent>
-      <extension base="nrg3:AbstractDeviceType">
+      <extension base="nrg3b8:AbstractDeviceType">
         <sequence>
           <element minOccurs="0" name="batteryTechnology" type="gml:CodeType"/>
           <element minOccurs="0" name="powerCapacity" type="gml:MeasureType"/>
@@ -2452,17 +2453,17 @@ version="3.0"
   </complexType>
   <complexType name="ElectricalStorageDevicePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:ElectricalStorageDevice"/>
+      <element ref="nrg3b8:ElectricalStorageDevice"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- GENERIC STORAGE DEVICE -->
-  <element name="GenericStorageDevice" substitutionGroup="nrg3:AbstractDevice" type="nrg3:GenericStorageDeviceType"/>
+  <element name="GenericStorageDevice" substitutionGroup="nrg3b8:AbstractDevice" type="nrg3b8:GenericStorageDeviceType"/>
   <complexType name="GenericStorageDeviceType">
     <complexContent>
-      <extension base="nrg3:AbstractDeviceType">
+      <extension base="nrg3b8:AbstractDeviceType">
         <sequence>
           <element minOccurs="0" name="capacity" type="gml:MeasureType"></element>
         </sequence>
@@ -2471,17 +2472,17 @@ version="3.0"
   </complexType>
   <complexType name="GenericStorageDevicePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:GenericStorageDevice"/>
+      <element ref="nrg3b8:GenericStorageDevice"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- THERMAL STORAGE DEVICE -->
-  <element name="ThermalStorageDevice" substitutionGroup="nrg3:AbstractDevice" type="nrg3:ThermalStorageDeviceType"/>
+  <element name="ThermalStorageDevice" substitutionGroup="nrg3b8:AbstractDevice" type="nrg3b8:ThermalStorageDeviceType"/>
   <complexType name="ThermalStorageDeviceType">
     <complexContent>
-      <extension base="nrg3:AbstractDeviceType">
+      <extension base="nrg3b8:AbstractDeviceType">
         <sequence>
           <element minOccurs="0" name="preparationTemperature" type="gml:MeasureType"/>
           <element minOccurs="0" name="medium" type="gml:CodeType"/>
@@ -2493,7 +2494,7 @@ version="3.0"
   </complexType>
   <complexType name="ThermalStorageDevicePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:ThermalStorageDevice"/>
+      <element ref="nrg3b8:ThermalStorageDevice"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
@@ -2504,10 +2505,10 @@ version="3.0"
   <!-- Energy ADE Devices Module: Energy Distribution Device   -->
   <!-- ******************************** -->
 
-  <element name="PowerDistributionDevice" substitutionGroup="nrg3:AbstractDevice" type="nrg3:PowerDistributionDeviceType"/>
+  <element name="PowerDistributionDevice" substitutionGroup="nrg3b8:AbstractDevice" type="nrg3b8:PowerDistributionDeviceType"/>
   <complexType name="PowerDistributionDeviceType">
     <complexContent>
-      <extension base="nrg3:AbstractDeviceType">
+      <extension base="nrg3b8:AbstractDeviceType">
         <sequence>
           <element minOccurs="0" name="distributionPerimeter" type="gml:CodeType"/>
           <element minOccurs="0" name="current" type="gml:MeasureType"/>
@@ -2518,16 +2519,16 @@ version="3.0"
   </complexType>
   <complexType name="PowerDistributionDevicePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:PowerDistributionDevice"/>
+      <element ref="nrg3b8:PowerDistributionDevice"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
-  <element name="ThermalDistributionDevice" substitutionGroup="nrg3:AbstractDevice" type="nrg3:ThermalDistributionDeviceType"/>
+  <element name="ThermalDistributionDevice" substitutionGroup="nrg3b8:AbstractDevice" type="nrg3b8:ThermalDistributionDeviceType"/>
   <complexType name="ThermalDistributionDeviceType">
     <complexContent>
-      <extension base="nrg3:AbstractDeviceType">
+      <extension base="nrg3b8:AbstractDeviceType">
         <sequence>
           <element minOccurs="0" name="distributionPerimeter" type="gml:CodeType"/>
           <element minOccurs="0" name="isCirculation" type="boolean"/>
@@ -2542,7 +2543,7 @@ version="3.0"
   </complexType>
   <complexType name="ThermalDistributionDevicePropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:ThermalDistributionDevice"/>
+      <element ref="nrg3b8:ThermalDistributionDevice"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
@@ -2554,7 +2555,7 @@ version="3.0"
 
 
   <!-- URBAN FUNCTION AREA -->
-  <element name="UrbanFunctionArea" substitutionGroup="grp:CityObjectGroup" type="nrg3:UrbanFunctionAreaType">
+  <element name="UrbanFunctionArea" substitutionGroup="grp:CityObjectGroup" type="nrg3b8:UrbanFunctionAreaType">
     <annotation>
       <appinfo>
         <taggedValue tag="topLevel">true</taggedValue>
@@ -2574,7 +2575,7 @@ version="3.0"
   </complexType>
   <complexType name="UrbanFunctionAreaPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:UrbanFunctionArea"/>
+      <element ref="nrg3b8:UrbanFunctionArea"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
@@ -2586,7 +2587,7 @@ version="3.0"
 
 
   <!-- WEATHER STATION -->
-  <element name="WeatherStation" substitutionGroup="core:_CityObject" type="nrg3:WeatherStationType">
+  <element name="WeatherStation" substitutionGroup="core:_CityObject" type="nrg3b8:WeatherStationType">
     <annotation>
       <appinfo>
         <taggedValue tag="topLevel">true</taggedValue>
@@ -2602,24 +2603,24 @@ version="3.0"
   </complexType>
   <complexType name="WeatherStationPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:WeatherStation"/>
+      <element ref="nrg3b8:WeatherStation"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- WEATHER DATA -->
-  <element name="WeatherData" substitutionGroup="nrg3:SensorData" type="nrg3:WeatherDataType"/>
+  <element name="WeatherData" substitutionGroup="nrg3b8:SensorData" type="nrg3b8:WeatherDataType"/>
   <complexType name="WeatherDataType">
     <complexContent>
-      <extension base="nrg3:SensorDataType">
+      <extension base="nrg3b8:SensorDataType">
         <sequence/>
       </extension>
     </complexContent>
   </complexType>
   <complexType name="WeatherDataPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:WeatherData"/>
+      <element ref="nrg3b8:WeatherData"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
@@ -2631,7 +2632,7 @@ version="3.0"
 
 
   <!-- ABSTRACT MATERIAL -->
-  <element abstract="true" name="AbstractMaterial" substitutionGroup="core:_CityObject" type="nrg3:AbstractMaterialType"></element>
+  <element abstract="true" name="AbstractMaterial" substitutionGroup="core:_CityObject" type="nrg3b8:AbstractMaterialType"></element>
   <complexType abstract="true" name="AbstractMaterialType">
     <complexContent>
       <extension base="core:AbstractCityObjectType">
@@ -2641,14 +2642,14 @@ version="3.0"
   </complexType>
   <complexType name="AbstractMaterialPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:AbstractMaterial"/>
+      <element ref="nrg3b8:AbstractMaterial"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- LAYERED CONSTRUCTION LIBRARY -->
-  <element name="LayeredConstructionLibrary" substitutionGroup="nrg3:AbstractLibrary" type="nrg3:LayeredConstructionLibraryType">
+  <element name="LayeredConstructionLibrary" substitutionGroup="nrg3b8:AbstractLibrary" type="nrg3b8:LayeredConstructionLibraryType">
     <annotation>
       <appinfo>
         <taggedValue tag="topLevel">true</taggedValue>
@@ -2657,12 +2658,12 @@ version="3.0"
   </element>
   <complexType name="LayeredConstructionLibraryType">
     <complexContent>
-      <extension base="nrg3:AbstractLibraryType">
+      <extension base="nrg3b8:AbstractLibraryType">
         <sequence>
-          <element minOccurs="0" maxOccurs="unbounded" name="libraryMember" type="nrg3:AbstractLayeredConstructionPropertyType">
+          <element minOccurs="0" maxOccurs="unbounded" name="libraryMember" type="nrg3b8:AbstractLayeredConstructionPropertyType">
             <annotation>
               <appinfo>
-                <taggedValue tag="relationType">composition</taggedValue>
+                <taggedValue tag="relationType">aggregation</taggedValue>
               </appinfo>
             </annotation>
           </element>
@@ -2672,20 +2673,20 @@ version="3.0"
   </complexType>
   <complexType name="LayeredConstructionLibraryPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:LayeredConstructionLibrary"/>
+      <element ref="nrg3b8:LayeredConstructionLibrary"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- LAYER -->
-  <element name="Layer" substitutionGroup="core:_CityObject" type="nrg3:LayerType"></element>
+  <element name="Layer" substitutionGroup="core:_CityObject" type="nrg3b8:LayerType"></element>
   <complexType name="LayerType">
     <complexContent>
       <extension base="core:AbstractCityObjectType">
         <sequence>
           <element name="thickness" type="gml:MeasureType"/>
-          <element name="material" type="nrg3:AbstractMaterialPropertyType">
+          <element name="material" type="nrg3b8:AbstractMaterialPropertyType">
             <annotation>
               <appinfo>
                 <taggedValue tag="relationType">composition</taggedValue>
@@ -2698,29 +2699,29 @@ version="3.0"
   </complexType>
   <complexType name="LayerPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:Layer"/>
+      <element ref="nrg3b8:Layer"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- LAYERED CONSTRUCTION -->
-  <element name="LayeredConstruction" substitutionGroup="nrg3:AbstractLayeredConstruction" type="nrg3:LayeredConstructionType"></element>
+  <element name="LayeredConstruction" substitutionGroup="nrg3b8:AbstractLayeredConstruction" type="nrg3b8:LayeredConstructionType"></element>
   <complexType name="LayeredConstructionType">
     <complexContent>
-      <extension base="nrg3:AbstractLayeredConstructionType">
+      <extension base="nrg3b8:AbstractLayeredConstructionType">
         <sequence>
           <element name="type" type="gml:CodeType"/>
           <element minOccurs="0" name="uValue" type="gml:MeasureType"></element>
           <element minOccurs="0" name="gValue" type="gml:ScaleType"></element>
           <element minOccurs="0" name="glazingRatio" type="gml:ScaleType"></element>
-          <element maxOccurs="unbounded" minOccurs="0" name="absorptance" type="nrg3:AbsorptancePropertyType"></element>
-          <element maxOccurs="unbounded" minOccurs="0" name="emissivity" type="nrg3:EmissivityPropertyType"></element>
-          <element maxOccurs="unbounded" minOccurs="0" name="reflectance" type="nrg3:ReflectancePropertyType"></element>
-          <element maxOccurs="unbounded" minOccurs="0" name="transmittance" type="nrg3:TransmittancePropertyType"></element>
+          <element maxOccurs="unbounded" minOccurs="0" name="absorptance" type="nrg3b8:AbsorptancePropertyType"></element>
+          <element maxOccurs="unbounded" minOccurs="0" name="emissivity" type="nrg3b8:EmissivityPropertyType"></element>
+          <element maxOccurs="unbounded" minOccurs="0" name="reflectance" type="nrg3b8:ReflectancePropertyType"></element>
+          <element maxOccurs="unbounded" minOccurs="0" name="transmittance" type="nrg3b8:TransmittancePropertyType"></element>
           <element minOccurs="0" name="insideConvectionCoefficient" type="gml:MeasureType"/>
           <element minOccurs="0" name="outsideConvectionCoefficient" type="gml:MeasureType"/>
-          <element maxOccurs="unbounded" minOccurs="0" name="layer" type="nrg3:LayerPropertyType">
+          <element maxOccurs="unbounded" minOccurs="0" name="layer" type="nrg3b8:LayerPropertyType">
             <annotation>
               <appinfo>
                 <taggedValue tag="relationType">composition</taggedValue>
@@ -2733,14 +2734,14 @@ version="3.0"
   </complexType>
   <complexType name="LayeredConstructionPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:LayeredConstruction"/>
+      <element ref="nrg3b8:LayeredConstruction"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- MATERIAL LIBRARY -->
-  <element name="MaterialLibrary" substitutionGroup="nrg3:AbstractLibrary" type="nrg3:MaterialLibraryType">
+  <element name="MaterialLibrary" substitutionGroup="nrg3b8:AbstractLibrary" type="nrg3b8:MaterialLibraryType">
     <annotation>
       <appinfo>
         <taggedValue tag="topLevel">true</taggedValue>
@@ -2749,12 +2750,12 @@ version="3.0"
   </element>
   <complexType name="MaterialLibraryType">
     <complexContent>
-      <extension base="nrg3:AbstractLibraryType">
+      <extension base="nrg3b8:AbstractLibraryType">
         <sequence>
-          <element minOccurs="0" maxOccurs="unbounded" name="libraryMember" type="nrg3:AbstractMaterialPropertyType">
+          <element minOccurs="0" maxOccurs="unbounded" name="libraryMember" type="nrg3b8:AbstractMaterialPropertyType">
             <annotation>
               <appinfo>
-                <taggedValue tag="relationType">composition</taggedValue>
+                <taggedValue tag="relationType">aggregation</taggedValue>
               </appinfo>
             </annotation>
           </element>
@@ -2764,19 +2765,19 @@ version="3.0"
   </complexType>
   <complexType name="MaterialLibraryPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:MaterialLibrary"/>
+      <element ref="nrg3b8:MaterialLibrary"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- REVERSE LAYERED CONSTRUCTION -->
-  <element name="ReverseLayeredConstruction" substitutionGroup="nrg3:AbstractLayeredConstruction" type="nrg3:ReverseLayeredConstructionType"/>
+  <element name="ReverseLayeredConstruction" substitutionGroup="nrg3b8:AbstractLayeredConstruction" type="nrg3b8:ReverseLayeredConstructionType"/>
   <complexType name="ReverseLayeredConstructionType">
     <complexContent>
-      <extension base="nrg3:AbstractLayeredConstructionType">
+      <extension base="nrg3b8:AbstractLayeredConstructionType">
         <sequence>
-          <element name="baseLayeredConstruction" type="nrg3:LayeredConstructionPropertyType">
+          <element name="baseLayeredConstruction" type="nrg3b8:LayeredConstructionPropertyType">
             <annotation>
               <appinfo>
                 <taggedValue tag="relationType">association</taggedValue>
@@ -2789,17 +2790,17 @@ version="3.0"
   </complexType>
   <complexType name="ReverseLayeredConstructionPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:ReverseLayeredConstruction"/>
+      <element ref="nrg3b8:ReverseLayeredConstruction"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- GAS -->
-  <element name="Gas" substitutionGroup="nrg3:AbstractMaterial" type="nrg3:GasType"></element>
+  <element name="Gas" substitutionGroup="nrg3b8:AbstractMaterial" type="nrg3b8:GasType"></element>
   <complexType name="GasType">
     <complexContent>
-      <extension base="nrg3:AbstractMaterialType">
+      <extension base="nrg3b8:AbstractMaterialType">
         <sequence>
           <element name="type" type="gml:CodeType"/>
           <element minOccurs="0" name="isVentilated" type="boolean"></element>
@@ -2810,17 +2811,17 @@ version="3.0"
   </complexType>
   <complexType name="GasPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:Gas"/>
+      <element ref="nrg3b8:Gas"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- LIQUID -->
-  <element name="Liquid" substitutionGroup="nrg3:AbstractMaterial" type="nrg3:LiquidType"/>
+  <element name="Liquid" substitutionGroup="nrg3b8:AbstractMaterial" type="nrg3b8:LiquidType"/>
   <complexType name="LiquidType">
     <complexContent>
-      <extension base="nrg3:AbstractMaterialType">
+      <extension base="nrg3b8:AbstractMaterialType">
         <sequence>
           <element name="type" type="gml:CodeType"/>
           <element minOccurs="0" name="thermalConductivity" type="gml:MeasureType"/>
@@ -2833,24 +2834,24 @@ version="3.0"
   </complexType>
   <complexType name="LiquidPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:Liquid"/>
+      <element ref="nrg3b8:Liquid"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
 
 
   <!-- SOLID MATERIAL -->
-  <element name="SolidMaterial" substitutionGroup="nrg3:AbstractMaterial" type="nrg3:SolidMaterialType">  </element>
+  <element name="SolidMaterial" substitutionGroup="nrg3b8:AbstractMaterial" type="nrg3b8:SolidMaterialType">  </element>
   <complexType name="SolidMaterialType">
     <complexContent>
-      <extension base="nrg3:AbstractMaterialType">
+      <extension base="nrg3b8:AbstractMaterialType">
         <sequence>
           <element name="type" type="gml:CodeType"/>
           <element minOccurs="0" name="isTransparent" type="boolean"/>
-          <element maxOccurs="unbounded" minOccurs="0" name="absorptance" type="nrg3:AbsorptancePropertyType"></element>
-          <element maxOccurs="unbounded" minOccurs="0" name="emissivity" type="nrg3:EmissivityPropertyType"></element>
-          <element maxOccurs="unbounded" minOccurs="0" name="reflectance" type="nrg3:ReflectancePropertyType"></element>
-          <element maxOccurs="unbounded" minOccurs="0" name="transmittance" type="nrg3:TransmittancePropertyType"></element>
+          <element maxOccurs="unbounded" minOccurs="0" name="absorptance" type="nrg3b8:AbsorptancePropertyType"></element>
+          <element maxOccurs="unbounded" minOccurs="0" name="emissivity" type="nrg3b8:EmissivityPropertyType"></element>
+          <element maxOccurs="unbounded" minOccurs="0" name="reflectance" type="nrg3b8:ReflectancePropertyType"></element>
+          <element maxOccurs="unbounded" minOccurs="0" name="transmittance" type="nrg3b8:TransmittancePropertyType"></element>
           <element minOccurs="0" name="porosity" type="gml:ScaleType"/>
           <element minOccurs="0" name="thermalConductivity" type="gml:MeasureType"></element>
           <element minOccurs="0" name="density" type="gml:MeasureType"></element>
@@ -2864,7 +2865,7 @@ version="3.0"
   </complexType>
   <complexType name="SolidMaterialPropertyType">
     <sequence minOccurs="0">
-      <element ref="nrg3:SolidMaterial"/>
+      <element ref="nrg3b8:SolidMaterial"/>
     </sequence>
     <attributeGroup ref="gml:AssociationAttributeGroup"/>
   </complexType>
