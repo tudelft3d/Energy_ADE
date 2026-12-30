@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?><gml:Dictionary xmlns:gml="http://www.opengis.net/gml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" gml:id="SensorDataTypeValue" xsi:schemaLocation="http://www.opengis.net/gml null">
+  <gml:identifier codeSpace="https://tudelft3d.github.io/Energy_ADE/_webpages/citygml/2.0/energy/3.0b8">SensorDataTypeValue</gml:identifier>
+  <gml:name>SensorDataTypeValue</gml:name>
+</gml:Dictionary>

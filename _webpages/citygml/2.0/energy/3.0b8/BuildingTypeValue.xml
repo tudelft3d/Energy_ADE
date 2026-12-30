@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?><gml:Dictionary xmlns:gml="http://www.opengis.net/gml" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" gml:id="BuildingTypeValue" xsi:schemaLocation="http://www.opengis.net/gml null">
+  <gml:description>Building classification based on building size, situation and function</gml:description>
+  <gml:identifier codeSpace="https://tudelft3d.github.io/Energy_ADE/_webpages/citygml/2.0/energy/3.0b8">BuildingTypeValue</gml:identifier>
+  <gml:name>BuildingTypeValue</gml:name>
+  <gml:dictionaryEntry>
+    <gml:Definition gml:id="_280_2133">
+      <gml:identifier codeSpace="https://tudelft3d.github.io/Energy_ADE/_webpages/citygml/2.0/energy/3.0b8/BuildingTypeValue">singleFamilyHouse</gml:identifier>
+      <gml:name>singleFamilyHouse</gml:name>
+    </gml:Definition>
+  </gml:dictionaryEntry>
+  <gml:dictionaryEntry>
+    <gml:Definition gml:id="_280_2134">
+      <gml:identifier codeSpace="https://tudelft3d.github.io/Energy_ADE/_webpages/citygml/2.0/energy/3.0b8/BuildingTypeValue">terracedHouse</gml:identifier>
+      <gml:name>terracedHouse</gml:name>
+    </gml:Definition>
+  </gml:dictionaryEntry>
+  <gml:dictionaryEntry>
+    <gml:Definition gml:id="_280_2135">
+      <gml:identifier codeSpace="https://tudelft3d.github.io/Energy_ADE/_webpages/citygml/2.0/energy/3.0b8/BuildingTypeValue">multiFamilyHouse</gml:identifier>
+      <gml:name>multiFamilyHouse</gml:name>
+    </gml:Definition>
+  </gml:dictionaryEntry>
+  <gml:dictionaryEntry>
+    <gml:Definition gml:id="_280_2136">
+      <gml:identifier codeSpace="https://tudelft3d.github.io/Energy_ADE/_webpages/citygml/2.0/energy/3.0b8/BuildingTypeValue">apartmentBlock</gml:identifier>
+      <gml:name>apartmentBlock</gml:name>
+    </gml:Definition>
+  </gml:dictionaryEntry>
+  <gml:dictionaryEntry>
+    <gml:Definition gml:id="_280_2137">
+      <gml:identifier codeSpace="https://tudelft3d.github.io/Energy_ADE/_webpages/citygml/2.0/energy/3.0b8/BuildingTypeValue">commercialBuilding</gml:identifier>
+      <gml:name>commercialBuilding</gml:name>
+    </gml:Definition>
+  </gml:dictionaryEntry>
+  <gml:dictionaryEntry>
+    <gml:Definition gml:id="_280_2138">
+      <gml:identifier codeSpace="https://tudelft3d.github.io/Energy_ADE/_webpages/citygml/2.0/energy/3.0b8/BuildingTypeValue">industrialBuilding</gml:identifier>
+      <gml:name>industrialBuilding</gml:name>
+    </gml:Definition>
+  </gml:dictionaryEntry>
+  <gml:dictionaryEntry>
+    <gml:Definition gml:id="_280_2139">
+      <gml:identifier codeSpace="https://tudelft3d.github.io/Energy_ADE/_webpages/citygml/2.0/energy/3.0b8/BuildingTypeValue">officeBuilding</gml:identifier>
+      <gml:name>officeBuilding</gml:name>
+    </gml:Definition>
+  </gml:dictionaryEntry>
+  <gml:dictionaryEntry>
+    <gml:Definition gml:id="_280_2140">
+      <gml:identifier codeSpace="https://tudelft3d.github.io/Energy_ADE/_webpages/citygml/2.0/energy/3.0b8/BuildingTypeValue">religiousBuilding</gml:identifier>
+      <gml:name>religiousBuilding</gml:name>
+    </gml:Definition>
+  </gml:dictionaryEntry>
+  <gml:dictionaryEntry>
+    <gml:Definition gml:id="_280_2141">
+      <gml:identifier codeSpace="https://tudelft3d.github.io/Energy_ADE/_webpages/citygml/2.0/energy/3.0b8/BuildingTypeValue">hospital</gml:identifier>
+      <gml:name>hospital</gml:name>
+    </gml:Definition>
+  </gml:dictionaryEntry>
+  <gml:dictionaryEntry>
+    <gml:Definition gml:id="_280_2142">
+      <gml:identifier codeSpace="https://tudelft3d.github.io/Energy_ADE/_webpages/citygml/2.0/energy/3.0b8/BuildingTypeValue">leisureActivityBuilding</gml:identifier>
+      <gml:name>leisureActivityBuilding</gml:name>
+    </gml:Definition>
+  </gml:dictionaryEntry>
+  <gml:dictionaryEntry>
+    <gml:Definition gml:id="_280_2220">
+      <gml:identifier codeSpace="https://tudelft3d.github.io/Energy_ADE/_webpages/citygml/2.0/energy/3.0b8/BuildingTypeValue">unknown</gml:identifier>
+      <gml:name>unknown</gml:name>
+    </gml:Definition>
+  </gml:dictionaryEntry>
+  <gml:dictionaryEntry>
+    <gml:Definition gml:id="_280_2506">
+      <gml:identifier codeSpace="https://tudelft3d.github.io/Energy_ADE/_webpages/citygml/2.0/energy/3.0b8/BuildingTypeValue">other</gml:identifier>
+      <gml:name>other</gml:name>
+    </gml:Definition>
+  </gml:dictionaryEntry>
+</gml:Dictionary>
